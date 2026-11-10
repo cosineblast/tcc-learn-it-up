@@ -217,15 +217,27 @@ By using binary search, we can access any particular block of the dataset by int
 Using this methodology, it only took 2 epochs (approximatedly 10 minutes) to achieve results similar to the ones presented in DDC, with reported training time of 12 hours. 
 #footnote[In the DDC paper, a NVIDIA Tesla K40m GPU was used, which has a peak 4.29 Tflops performance for single point precision, while this work has used a GeForce RTX 3060 GPU with 9.462 Tflops for single point precision. Although the difference in training time is much larger than the proportional difference in compute, further testing should be done to verify the extent of this loading strategy in the training of the models.]
 
-// we use batch gradient descent, batch = 256, gradient cliping max l2 norm 5
-//
-// eval:
-// hamming window, peak picking, considered correct with tolerance radius of 2 frames
-// exact same evaluation algorithm for proper comparison with DDC
+For both CNN and CNN-LSTM models, we train to minimize cross entropy loss, using batch gradient descent with a batch size of 256, and gradient clipping with a maximum norm of 5. The CNN-LSTM model is trained with backpropagation through time on frame blocks of length 100 from the charts.
 
-// Training methodology for this
-// - exclude before first and after last
-// - shuffling do dataset
-// - binary search
-// - fast convergence of results
-// - peak picking
+In order to execute the placement models for evaluation and inference, we use peak picking to determine the possible step placement times.
+We first convolve the model output probabilies on the entire song with a a hamming window to make the peaks smoother, and then apply peak picking to get the predicted onsets.
+During evaluation, predicted onsets are considered as correct if they are within a 2 frame (20ms) radius of the real onsets.
+
+== Step selection
+
+The step selection can be seen an autoregressive sequence generation problem. For each step position outputted by the step placement model, the step selection model receives information on
+it previously generated steps, and returns the next predicted step. An LSTM architecture is applied, in which the input for an iteration is the previously generated step.
+#footnote[Although this RNN only explicitly receives the last generated step as input each iteration, it still has access to its recurrent state, which may contain information about other previously generated steps].
+
+Since this is done after the step placement is executed, and the timestamps of the steps
+to be selected are already known, the selection model also receives the time before the previous and next step of the current step in seconds ($delta$-time), and whether it is the first step or not. #footnote[Time-before-step is zero for the first step, and Time-after-step is zero for the last step.]
+
+The model output is one-hot encoded with ($4^5 = 1024$) units, but the step input vector uses a more compact vector representation with 20 features, consisting of 5 one-hot encodings, one for each of the five arrows, indicating whether it is unpressed, step, hold or release.
+
+The network architecture consists of a linear projection of 128 units, into a 2 layer standard LSTM with hidden size and input size of 128 and 50% dropout, followed by a projection of the LSTM hidden state into the output $1024$ nodes, which is then used with softmax to determine the output step.
+
+=== Training Methodology
+
+We use the same epoch-based training strategy as used in step placement. We train using mini-batch gradient descent with batch size of 64 and using sequences of 100 elements. During training, the ground-truth step sequence is fed to the model.
+
+#pagebreak
