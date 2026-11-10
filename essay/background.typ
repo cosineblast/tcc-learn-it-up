@@ -486,6 +486,7 @@ First, this network receives a special input vector $INIT$ that indicates the st
 the first output vector $y_1$.
 Then, the output $y_1$ of the network is fed as input for it, which then produces $y_2$. This
 process is repeated until the network returns a special vector $END$.
+#footnote[A model having this characteristic of feeding its output to its input is commonly known as an autoregressive model.]
 The final sequence $yy$ consists of the vectors $(y_1, y_2, ..., y_r)$ returned by the decoder, not including the $END$ vector.
 These $INIT$ and $END$ vectors can be implemented by adding a {0, 1} feature to the input and output vectors, 
 which indicates whether or not it is the start/end of sequence vector.

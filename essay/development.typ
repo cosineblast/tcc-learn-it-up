@@ -152,13 +152,15 @@ can better represent different kinds of musical features. @Hamel2012
 This whole processing is done using the ESSENTIA @essentia library, and the final
 result for a song is a $N times 80 times 3$ tensor, where $N$ is the length of the song
 in tens of milliseconds, 80 is the number of frequencies used, and 3 is the number of channels / window sizes.
+Additionally, the audio features are all normalized to have mean of zero and standard deviation of 1
+across each song.
 
 == Step Placement
 
 Previous work on chart generation for rhythm games uses one of two
 distinct strategies for step placement. Frame step placement consists of analyzing
-the context around each 10ms frame of the song in order to determine whether a step
-should happen at that frame. Beat step placement consists of segmenting the song into beats and
+the context around each frame of the song in order to determine whether a step
+should happen there. Beat step placement consists of segmenting the song into beats and
 analyzing each beat, to determine the step placement offsets regarding the target beat.
 The DDC paper uses frame step placement, but later work such as DDCL and Yi2023 @yi2023
 report better results with beat step placement.
@@ -180,16 +182,16 @@ a CNN-LSTM network.
 
 The CNN network starts with two convolutional layers, the first having 10 kernels of $7 times 3$ (time, frequency) and max pooling, and the second layer having 20 kernels of $3 times 3$ and max pooling. Both kernels use ReLu for activation before max pooling, and use max pooling with a $1 times 3$ window.
 
-It then passes this output alongside the 25 element one-hot difficulty vector into a dense network. The first layer has 256 units, and the second 128 units, followed by a projection into a single sigmoid unit settling the output of the model. Both layers
-of the dense network use ReLu activation followed by a dropout of 50%.
+It then passes this output alongside the 25 element one-hot difficulty vector into a feedfoward network. The first layer has 256 units, and the second 128 units, followed by a projection into a single sigmoid unit settling the output of the model. Both layers
+of the feedfoward network use ReLu activation followed by a dropout of 50%.
 
 The goal of the convolutional layer is to learn spatially aware patterns from the
-data, before passing it down to the dense network for inference.
+data, before passing it down to the feedfoward network for inference.
 
 // TODO: link to relu paper
 // TODO: picture
 
-The CNN-LSTM step placement network is very similar to the pure CNN network. It starts with the same initial convolutional layers, with the addition of a linear projection layer with 200 units. This is followed by a 2 layer LSTM cell with hidden size and input size of 200. The hidden state output from the LSTM is then fed to a dense network, in the same fashion as the CNN network. The LSTM layers also each have a dropout of 50% in the input-output.
+The CNN-LSTM step placement network is very similar to the pure CNN network. It starts with the same initial convolutional layers, with the addition of a linear projection layer with 200 units. This is followed by a 2 layer LSTM cell with hidden size and input size of 200. The hidden state output from the LSTM is then fed to a feedfoward network, in the same fashion as the CNN network. The LSTM layers also each have a dropout of 50% in the input-output.
 
 // TODO: confirm torch LSTM dropout really does this.
 // TODO: link to LSTM dropout paper.
@@ -200,7 +202,6 @@ The LSTM recurrence allows the model to use information from previous step place
 
 === Training methodology
 
-
 The original DDC and DDCL papers did not organize the training procedure into epochs covering the entire dataset. Instead, they sampled random sequences from the dataset until the trained model achieved saturating performance in a SGD fashion. This strategy does not guarantee that frames will be properly visited in general by the training routine. In its source code commentaries, DDC acknowledges this: 
 
 #quote(attribution: [`learn/chart.py`, Dance Dance Convolution])[
@@ -210,18 +211,24 @@ The original DDC and DDCL papers did not organize the training procedure into ep
 ]
 
 In this work, we improve on this by using a different training dataset loading strategy from DDC and DDCL, which we found to be more efficient. We segment all charts into blocks of 100 audio frames (1 second of audio) for CNN-LSTM models and blocks of 1 frame for CNN models. We do not consider frames occuring before the first step of a chart or after the last step of it. All the blocks of a chart have the same amount of frames, except possibly for the last, which can have fewer.
-#footnote[In the implementation, the returned blocks always have the fixed block size / unroll length, but the values of the last block of a chart are padded with zeroes if the block is shorter than the block size. To account for this, a binary mask is also associated with each block, indicating whether the result of that frame should be considered for learning or not. This mask is applied to the loss values of the model on the block before being summed for gradient descent.]
+#footnote[In the implementation, the returned blocks always have a fixed block size (unroll length), but the values of the last block of a chart are padded with zeroes if it is shorter than the block size. To account for this, a binary mask is also associated with each block, indicating for each frame whether the result of that frame should be considered for learning or not. This mask is applied to the loss values of the model executed on the block before being summed for gradient descent.]
  Associated with each chart block are the audio feature contexts of the frames (the model inputs) and the target step placement values (the expected model outputs).
 By using binary search, we can access any particular block of the dataset by integer index, which we use to load the dataset in shuffled order. This way, we can organize the training process in proper epochs, that cover all the steps of the dataset, in random order.
 
-Using this methodology, it only took 2 epochs (approximatedly 10 minutes) to achieve results similar to the ones presented in DDC, with reported training time of 12 hours. 
-#footnote[In the DDC paper, a NVIDIA Tesla K40m GPU was used, which has a peak 4.29 Tflops performance for single point precision, while this work has used a GeForce RTX 3060 GPU with 9.462 Tflops for single point precision. Although the difference in training time is much larger than the proportional difference in compute, further testing should be done to verify the extent of this loading strategy in the training of the models.]
+Using this methodology, it only took 2 epochs (approximatedly 10 minutes) to achieve results similar to the ones presented in DDC, with reported training time of 12 hours.
+#footnote[In the DDC paper, a NVIDIA Tesla K40m GPU was used, which has a peak 4.29 Tflops performance for single point precision, while this work has used a GeForce RTX 3060 GPU with 9.462 Tflops for single point precision. Although the difference in training time is much larger than the proportional difference in compute, further testing should be done to verify the extent of the training performance improvement suggested by this loading strategy.]
 
-For both CNN and CNN-LSTM models, we train to minimize cross entropy loss, using batch gradient descent with a batch size of 256, and gradient clipping with a maximum norm of 5. The CNN-LSTM model is trained with backpropagation through time on frame blocks of length 100 from the charts.
+For both CNN and CNN-LSTM models, we train to minimize cross entropy loss, using batch gradient descent with a batch size of 256, and gradient clipping with a maximum norm of 5. The CNN-LSTM model is trained with backpropagation through time on frame blocks of length 100 from the charts. Training was performed with the Adam optimizer
+with a learning rate of $10^(-3)$ and weight decay of $10^(-4)$.
+
+// TODO: try without weight decay and remove if unecessary
+// TODO: link to Adam
 
 In order to execute the placement models for evaluation and inference, we use peak picking to determine the possible step placement times.
 We first convolve the model output probabilies on the entire song with a a hamming window to make the peaks smoother, and then apply peak picking to get the predicted onsets.
 During evaluation, predicted onsets are considered as correct if they are within a 2 frame (20ms) radius of the real onsets.
+
+// TODO: link to argrelmaxima
 
 == Step selection
 
@@ -230,7 +237,7 @@ it previously generated steps, and returns the next predicted step. An LSTM arch
 #footnote[Although this RNN only explicitly receives the last generated step as input each iteration, it still has access to its recurrent state, which may contain information about other previously generated steps].
 
 Since this is done after the step placement is executed, and the timestamps of the steps
-to be selected are already known, the selection model also receives the time before the previous and next step of the current step in seconds ($delta$-time), and whether it is the first step or not. #footnote[Time-before-step is zero for the first step, and Time-after-step is zero for the last step.]
+to be selected are already known, the selection model also receives the time before the previous and next step of the current step in seconds ($delta$-time), and whether it is the first step or not. Time-before-step is zero for the first step, and time-after-step is zero for the last step.
 
 The model output is one-hot encoded with ($4^5 = 1024$) units, but the step input vector uses a more compact vector representation with 20 features, consisting of 5 one-hot encodings, one for each of the five arrows, indicating whether it is unpressed, step, hold or release.
 
@@ -238,6 +245,8 @@ The network architecture consists of a linear projection of 128 units, into a 2 
 
 === Training Methodology
 
-We use the same epoch-based training strategy as used in step placement. We train using mini-batch gradient descent with batch size of 64 and using sequences of 100 elements. During training, the ground-truth step sequence is fed to the model.
+We use the same epoch-based training strategy as used in step placement. We train using mini-batch gradient descent with batch size of 64 and using sequences of 100 elements. During training, the ground-truth step sequence is fed to the model. 
+Training was performed with the Adam optimizer
+with the same parameters as step placement, learning rate of $10^(-3)$ and weight decay of $10^(-4)$.
 
-#pagebreak
+#pagebreak()
