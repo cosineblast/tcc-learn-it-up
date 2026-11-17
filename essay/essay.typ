@@ -195,8 +195,10 @@ WIP.
 
 = Chapter 4 \ Results
 
+#include "results.typ"
+
 = Conclusion
 
-WIP.
+#include "conclusion.typ"
 
 #bibliography("refs.bib", style: "ieee")
