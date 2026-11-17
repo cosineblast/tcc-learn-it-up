@@ -1,4 +1,6 @@
 
+#import "stuff.typ": critical, todo
+
 /*
 # Background
 
@@ -383,9 +385,9 @@ A dropout layer, during evaluation/inference, takes an input $x in RR^n$ and ret
 However, during training, a dropout layer randomly zeroes some of the elements of the input tensor, with probabilty $p in [0, 1]$.
 This allows the trained networks not to be too reliant on the value of the neuron activations after a dropout layer, improving generalization performance.
 
-// TODO: add references to dropout papers and regularization papers
+#todo[add references to dropout papers and regularization papers]
 
-// TODO: talk about normalization layers and residual connections if necessary
+#todo[talk about normalization layers and residual connections if necessary]
 
 === Recurrent neural networks and Long Short Term Memory
 
@@ -505,7 +507,6 @@ This is known as an attention mechanism.
 
 == Pump it Up Stepfiles
 
-// TODO: link to stepmania.com
 In desktop systems, Pump it Up levels are typically organized in the `.ssc` format 
 utilized by the open source program #link("https://www.stepmania.com/")[Stepmania 5].
 This format consists of, for each music,

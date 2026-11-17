@@ -1,4 +1,6 @@
 
+#import "stuff.typ": critical, todo
+
 /*
 # Introdução
 
@@ -94,7 +96,7 @@ before the hold arrow arrives.
 This allows for some charts to add cosmetic streams of fast hold notes notes, that effectively
 count as a single hold note.
 
-TODO: Add image of hold arrows.
+#todo[Add image of hold arrows.]
 
 Although both games received ports to consoles such as Playstation 2, these games
 are mostly played on arcade machines, or in personal computers through the

@@ -1,4 +1,6 @@
 
+#import "stuff.typ": critical, todo
+
 /*
 # Desenvolvimento
 - Objetivo: replicar DDC, DDCL, expandir
@@ -53,7 +55,7 @@ Considering the charts used in this dataset, it contains 623 charts in 132 songs
 over the genres ORIGINAL, "WORLD MUSIC" and K-POP. The vast majority of steps (75%)
 consist of a single step arrow.
 
-// TODO: add caption thingy
+#todo[add caption thingy]
 #table(
   columns: (1fr, 1fr),
   align: center + horizon,
@@ -88,9 +90,7 @@ determining the sequence of arrows to be assigned to each step placed for the so
 Models implementing this task have access to the previously generated steps,
 and time-related information of the current step regarding adjacent ones.
 
-
-// TODO: change this if DDCL is implemented
-
+#todo[change this if DDCL is implemented]
 
 == StepFile Parsing 
 
@@ -131,7 +131,8 @@ both vertically and horizontally. In this work, we only apply horizontal mirrori
 the coherence of charts changes significantly at higher difficulties if vertical
 mirroring is applied, since the bottom and up arrows don't have the same chart
 semantics, (for instance, they involve different muscles to be pressed).
-// TODO: apply vertical mirroring at low level charts.
+
+#todo[apply vertical mirroring at low level charts.]
 
 == Audio Representation
 
@@ -171,7 +172,8 @@ Frame step placement allows for the model to miss the right times for steps by a
 In order to use beat step placement, it is necessary to have accurate BPM information of the song to be charted. Although the dataset used in this work contains correct alignment timing of the arrows, it does not provide accurate BPM information of Pump it Up songs. The vast majority of songs have BPMs information in their charts that
 does not accurately reflect the actual BPMs of the songs, with reported BPMs often 3 to 4 times lower than the real BPMs.
 Therefore, in this work, we use per frame step placement, like in the original DDC paper.
-// TODO: maybe document my ideas for workarounds for this?
+
+#todo[maybe document my ideas for workarounds for this?]
 
 The step placement models receive as input the target frame, along with a context of 7 frames before and after it, as a $(15 times 80 times 3)$ tensor. It also receives a one-hot encoded vector of the intended chart difficulty, which ranges from $1$ to $25$. The model outputs a single sigmoid unit value determining its confidence that there should be a step in the target frame.
 The features of out of bound context frames are set to their minimum values across the
@@ -188,17 +190,17 @@ of the feedfoward network use ReLu activation followed by a dropout of 50%.
 The goal of the convolutional layer is to learn spatially aware patterns from the
 data, before passing it down to the feedfoward network for inference.
 
-// TODO: link to relu paper
-// TODO: picture
+#todo[link to relu paper]
+#todo[picture]
 
 The CNN-LSTM step placement network is very similar to the pure CNN network. It starts with the same initial convolutional layers, with the addition of a linear projection layer with 200 units. This is followed by a 2 layer LSTM cell with hidden size and input size of 200. The hidden state output from the LSTM is then fed to a feedfoward network, in the same fashion as the CNN network. The LSTM layers also each have a dropout of 50% in the input-output.
 
-// TODO: confirm torch LSTM dropout really does this.
-// TODO: link to LSTM dropout paper.
+#todo[confirm torch LSTM dropout really does this.]
+#todo[link to LSTM dropout paper.]
 
 The LSTM recurrence allows the model to use information from previous step placements in order to decide the placement for the current frame, allowing the model to take the relationship of the current frame with the previous frames into consideration.
 
-// TODO: link to LSTM paper.
+#todo[link to LSTM paper.]
 
 === Training methodology
 
@@ -215,20 +217,20 @@ In this work, we improve on this by using a different training dataset loading s
  Associated with each chart block are the audio feature contexts of the frames (the model inputs) and the target step placement values (the expected model outputs).
 By using binary search, we can access any particular block of the dataset by integer index, which we use to load the dataset in shuffled order. This way, we can organize the training process in proper epochs, that cover all the steps of the dataset, in random order.
 
-Using this methodology, it only took 2 epochs (approximatedly 10 minutes) to achieve results similar to the ones presented in DDC, with reported training time of 12 hours.
+Using this methodology, it only took 3 epochs (approximatedly 10 minutes) to achieve results similar to the ones presented in DDC, with reported training time of 12 hours.
 #footnote[In the DDC paper, a NVIDIA Tesla K40m GPU was used, which has a peak 4.29 Tflops performance for single point precision, while this work has used a GeForce RTX 3060 GPU with 9.462 Tflops for single point precision. Although the difference in training time is much larger than the proportional difference in compute, further testing should be done to verify the extent of the training performance improvement suggested by this loading strategy.]
 
-For both CNN and CNN-LSTM models, we train to minimize cross entropy loss, using batch gradient descent with a batch size of 256, and gradient clipping with a maximum norm of 5. The CNN-LSTM model is trained with backpropagation through time on frame blocks of length 100 from the charts. Training was performed with the Adam optimizer
+For both CNN and CNN-LSTM models, we train to minimize cross-entropy loss, using batch gradient descent with a batch size of 256, and gradient clipping with a maximum norm of 5. The CNN-LSTM model is trained with backpropagation through time on frame blocks of length 100 from the charts. Training was performed with the Adam optimizer
 with a learning rate of $10^(-3)$ and weight decay of $10^(-4)$.
 
-// TODO: try without weight decay and remove if unecessary
-// TODO: link to Adam
+#todo[try without weight decay and remove if unecessary]
+#todo[link to Adam]
 
 In order to execute the placement models for evaluation and inference, we use peak picking to determine the possible step placement times.
 We first convolve the model output probabilies on the entire song with a a hamming window to make the peaks smoother, and then apply peak picking to get the predicted onsets.
 During evaluation, predicted onsets are considered as correct if they are within a 2 frame (20ms) radius of the real onsets.
 
-// TODO: link to argrelmaxima
+#todo[link to argrelmaxima]
 
 == Step selection
 
@@ -245,7 +247,7 @@ The network architecture consists of a linear projection of 128 units, into a 2 
 
 === Training Methodology
 
-We use the same epoch-based training strategy as used in step placement. We train using mini-batch gradient descent with batch size of 64 and using sequences of 100 elements. During training, the ground-truth step sequence is fed to the model. 
+We use the same epoch-based training strategy as used in step placement. We train using mini-batch gradient descent with batch size of 64 and using sequences of 100 elements, minimizing cross-entropy loss. During training, the ground-truth step sequence is fed to the model. 
 Training was performed with the Adam optimizer
 with the same parameters as step placement, learning rate of $10^(-3)$ and weight decay of $10^(-4)$.
 
