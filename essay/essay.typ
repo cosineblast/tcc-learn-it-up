@@ -151,15 +151,25 @@ the existing papers DanceDanceConvolution and DanceDanceConvLSTM and integrating
 
 #pagebreak()
 
-= List of Figures
 
-WIP.
+#outline(
+  title: [\ \ \ List of Figures \ \ \ ],
+  target: figure.where(kind: image)
+)
 
 #pagebreak()
 
-= List of Abbreviations
+#outline(
+  title: [\ \ \ List of Tables \ \ \ \ ],
+  target: figure.where(kind: table)
+)
 
-WIP.
+#pagebreak()
+
+#heading(outlined: false)[List of Abbreviations]
+
+- LSTM: Long Short Term Memory
+- CNN: Convolutional Neural Network
 
 In this work:
 - Function composition is of the form $(f compose g)(x) = g(f(x))$.
@@ -169,31 +179,46 @@ $ (x dot.o y)_i = x_i dot y_i $
 
 #pagebreak()
 
-= Contents
+#pagebreak()
 
-WIP.
+#outline(
+  title: [\ \ \ Contents \ \ \ ],
+
+)
 
 #pagebreak()
 
 #pagebreak()
 
-= Chapter 1 \ Introduction
+#counter(page).update(1)
+
+#set page(numbering: (page, ..total) => [*#page*], number-align: top+right)
+
+#heading(outlined: false)[\ \ \ Chapter 1]
+
+= Introduction
 
 #include "introduction.typ"
 
 #pagebreak()
 
-= Chapter 2 \ Background
+#heading(outlined: false)[\ \ \ Chapter 2]
+
+= Background
 
 #include "background.typ"
 
 #pagebreak()
 
-= Chapter 3 \ Development
+#heading(outlined: false)[\ \ \ Chapter 3]
+
+= Development
 
 #include "development.typ"
 
-= Chapter 4 \ Results
+#heading(outlined: false)[\ \ \ Chapter 4]
+
+= Results
 
 #include "results.typ"
 

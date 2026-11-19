@@ -40,12 +40,14 @@ Both games provide dozens of music to play, with each music providing multiple c
 
 #figure(
   image("two_ddr.jpg", width: 50%),
-  caption: [Image of two people playing on a DanceDanceRevolution arcade machine.]
+  caption: [Two people playing DanceDanceRevolution],
+  alt: "Image of two people playing on a DanceDanceRevolution arcade machine."
 ) <two_ddr>
 
 #figure(
   image("two_piu.jpg", width: 50%),
-  caption: [Image of two people playing on a Pump it Up arcade machine.]
+  caption: [Two people playing Pump it Up],
+  alt: "Image of two people playing on a Pump it Up arcade machine."
 ) <two_piu>
 
 Although very similar, there are important differences between these two games,
@@ -61,7 +63,7 @@ while in Pump it Up only the center key being a square, and the corner arrows be
   [
     #figure(
       image("ddr_pad.png", width: 80%),
-      caption: [Image of a Dance Dance Revolution dance pad.]
+      caption: [Dance Dance Revolution dance pad.]
     ) <piu_pad>
   ],
   [
@@ -96,7 +98,13 @@ before the hold arrow arrives.
 This allows for some charts to add cosmetic streams of fast hold notes notes, that effectively
 count as a single hold note.
 
-#todo[Add image of hold arrows.]
+#figure(
+  image("hold.png", width: 50%),
+  caption: [Pump it Up chart segment with hold arrow.],
+  alt: "Image of Pump it Up chart playthrough with a hold arrow being pressed in the top left key and two normal steps to arrive.in the center"
+) <chart_hold>
+
+
 
 Although both games received ports to consoles such as Playstation 2, these games
 are mostly played on arcade machines, or in personal computers through the

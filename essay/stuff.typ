@@ -14,21 +14,14 @@
   #show heading.where(
     level: 1
   ): it => [
-    #text(25pt)[
-    #it.body
-    ]
-
+    #text(25pt)[ #it.body ]
   ]
 
   #show heading.where(
     level: 2
   ): it => [
-    #text(16pt)[
-    #it.body
-    ]
-
+    #text(16pt)[ #it.body ]
   ]
-
 
   #doc
 ]

@@ -387,8 +387,6 @@ This allows the trained networks not to be too reliant on the value of the neuro
 
 #todo[add references to dropout papers and regularization papers]
 
-#todo[talk about normalization layers and residual connections if necessary]
-
 === Recurrent neural networks and Long Short Term Memory
 
 #let xx = $upright(bold(x))$
