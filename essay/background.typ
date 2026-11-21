@@ -206,6 +206,8 @@ $ "Recall" = {x,y in S : f(x) = y = 1} / {x, y in S : y = 1} $
 $ F_1 = 2 / ("Precision"^(-1) + "Recall"^(-1)) = 
 2 ("Precision" dot "Recall") / ("Precision" + "Recall") $
 
+#critical[Explain PR-AUC]
+
 In order to properly evaluate a model's generalization (its capability to generalize its behavior to examples outside of its training set), it is often common to use
 an auxiliary dataset, sharing the same overall distribution with the training set, but not used in training, to apply model evaluations.
 This is known as a  valididation or test set, and it is usually done by partitioning the full example set, with a certain percentage
@@ -275,6 +277,8 @@ would be equivalent to a linear regression, and the resulting classifier would b
 Common choices of $phi$ include $sigma(z) = 1/(1+ exp(-z))$, $tanh(z) = (exp(2z) - 1) / (exp(2z) + 1)$, and 
 and the linear rectifier, $"ReLu"(x) = max(0, x)$.
 Choosing $phi$ as the sigmoid function $sigma(x) = 1/(1 + exp(-x))$, yields a unit identical to logistic regression, mentioned earlier.
+
+#todo[link to relu paper]
 
 #let ww = $bold(upright(w))$
 

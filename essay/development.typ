@@ -55,24 +55,26 @@ Considering the charts used in this dataset, it contains 623 charts in 132 songs
 over the genres ORIGINAL, "WORLD MUSIC" and K-POP. The vast majority of steps (75%)
 consist of a single step arrow.
 
-#todo[add caption thingy]
-#table(
-  columns: (1fr, 1fr),
-  align: center + horizon,
-  inset: 10pt,
-  table.header(
-    [*Statistic*], [*Phoenix Dataset*]
-  ),
+#figure(
+  table(
+    columns: (1fr, 1fr),
+    align: center + horizon,
+    inset: 10pt,
+    table.header(
+      [*Statistic*], [*Phoenix Dataset*]
+    ),
 
-  [Number of song artists], [100],
-  [Number of step authors], [14],
-  [Song count], [132],
-  [Chart count], [623],
-  [Genres], [ORIGINAL, WORLD MUSIC, K-POP],
-  [Total step count], [300811],
-  [Normal step rate], [75.87 %],
-  [Jump step rate], [8.63 %],
-  [Hold step rate], [15.48 %],
+    [Number of song artists], [100],
+    [Number of step authors], [14],
+    [Song count], [132],
+    [Chart count], [623],
+    [Genres], [ORIGINAL, WORLD MUSIC, K-POP],
+    [Total step count], [300811],
+    [Normal step rate], [75.87 %],
+    [Jump step rate], [8.63 %],
+    [Hold step rate], [15.48 %],
+  ),
+  caption: [Statistics of the Phoenix dataset]
 )
 
 == Model Description
@@ -90,8 +92,6 @@ determining the sequence of arrows to be assigned to each step placed for the so
 Models implementing this task have access to the previously generated steps,
 and time-related information of the current step regarding adjacent ones.
 
-#todo[change this if DDCL is implemented]
-
 == StepFile Parsing 
 
 The first task in this project is to process the `.ssc` files, into a more detailed format
@@ -104,7 +104,7 @@ and the absolute time (in seconds) of each note.
 These refined stepfiles are then stored in a `data/parsed` directory, later used
 in analysis and training.
 An auxiliary testing utility was developed to play the song alongside the
-chart steps from the refined files. // so that one can verify if the song align with the steps
+chart steps from the refined files for manual inspection of chart timing.
 
 An important type of charting filtering implemented by the processing program,
 is removing charts that contain certain types of gimmicks. Gimmicks, are visual
@@ -131,8 +131,6 @@ both vertically and horizontally. In this work, we only apply horizontal mirrori
 the coherence of charts changes significantly at higher difficulties if vertical
 mirroring is applied, since the bottom and up arrows don't have the same chart
 semantics, (for instance, they involve different muscles to be pressed).
-
-#todo[apply vertical mirroring at low level charts.]
 
 == Audio Representation
 
@@ -173,6 +171,8 @@ In order to use beat step placement, it is necessary to have accurate BPM inform
 does not accurately reflect the actual BPMs of the songs, with reported BPMs often 3 to 4 times lower than the real BPMs.
 Therefore, in this work, we use per frame step placement, like in the original DDC paper.
 
+#todo[show graph of reported average BPM vs actual BPM in charts]
+
 #todo[maybe document my ideas for workarounds for this?]
 
 The step placement models receive as input the target frame, along with a context of 7 frames before and after it, as a $(15 times 80 times 3)$ tensor. It also receives a one-hot encoded vector of the intended chart difficulty, which ranges from $1$ to $25$. The model outputs a single sigmoid unit value determining its confidence that there should be a step in the target frame.
@@ -190,8 +190,7 @@ of the feedfoward network use ReLu activation followed by a dropout of 50%.
 The goal of the convolutional layer is to learn spatially aware patterns from the
 data, before passing it down to the feedfoward network for inference.
 
-#todo[link to relu paper]
-#todo[picture]
+#todo[picture of architecture]
 
 The CNN-LSTM step placement network is very similar to the pure CNN network. It starts with the same initial convolutional layers, with the addition of a linear projection layer with 200 units. This is followed by a 2 layer LSTM cell with hidden size and input size of 200. The hidden state output from the LSTM is then fed to a feedfoward network, in the same fashion as the CNN network. The LSTM layers also each have a dropout of 50% in the input-output.
 
@@ -212,25 +211,20 @@ The original DDC and DDCL papers did not organize the training procedure into ep
   ```
 ]
 
-In this work, we improve on this by using a different training dataset loading strategy from DDC and DDCL, which we found to be more efficient. We segment all charts into blocks of 100 audio frames (1 second of audio) for CNN-LSTM models and blocks of 1 frame for CNN models. We do not consider frames occuring before the first step of a chart or after the last step of it. All the blocks of a chart have the same amount of frames, except possibly for the last, which can have fewer.
+In this work, we improve on this by using a different training dataset loading strategy from DDC and DDCL, which we found to be more efficient. We segment all charts into constant length blocks of frames during training, and we do not consider frames occuring before the first step of a chart or after the last step of it. All the blocks of a chart have the same amount of frames, except possibly for the last, which can have fewer.
 #footnote[In the implementation, the returned blocks always have a fixed block size (unroll length), but the values of the last block of a chart are padded with zeroes if it is shorter than the block size. To account for this, a binary mask is also associated with each block, indicating for each frame whether the result of that frame should be considered for learning or not. This mask is applied to the loss values of the model executed on the block before being summed for gradient descent.]
  Associated with each chart block are the audio feature contexts of the frames (the model inputs) and the target step placement values (the expected model outputs).
 By using binary search, we can access any particular block of the dataset by integer index, which we use to load the dataset in shuffled order. This way, we can organize the training process in proper epochs, that cover all the steps of the dataset, in random order.
 
-Using this methodology, it only took 3 epochs (approximatedly 10 minutes) to achieve results similar to the ones presented in DDC, with reported training time of 12 hours.
-#footnote[In the DDC paper, a NVIDIA Tesla K40m GPU was used, which has a peak 4.29 Tflops performance for single point precision, while this work has used a GeForce RTX 3060 GPU with 9.462 Tflops for single point precision. Although the difference in training time is much larger than the proportional difference in compute, further testing should be done to verify the extent of the training performance improvement suggested by this loading strategy.]
+Using this methodology, it only took 3 epochs (approximatedly 6 minutes) to achieve results similar to the ones presented in DDC, with reported training time of 12 hours.
+#footnote[In the DDC paper, a NVIDIA Tesla K40m GPU was used, which has a peak 4.29 Tflops performance for single point precision, while this work has used a GeForce RTX 3060 GPU with 9.462 Tflops for single point precision. Although the difference in training time is much larger than the proportional difference in compute, further testing should be done to verify the extent of the training performance improvement suggested by this loading strategy and this dataset]
 
 For both CNN and CNN-LSTM models, we train to minimize cross-entropy loss, using batch gradient descent with a batch size of 256, and gradient clipping with a maximum norm of 5. The CNN-LSTM model is trained with backpropagation through time on frame blocks of length 100 from the charts. Training was performed with the Adam optimizer
 with a learning rate of $10^(-3)$ and weight decay of $10^(-4)$.
 
-#todo[try without weight decay and remove if unecessary]
-#todo[link to Adam]
-
 In order to execute the placement models for evaluation and inference, we use peak picking to determine the possible step placement times.
 We first convolve the model output probabilies on the entire song with a a hamming window to make the peaks smoother, and then apply peak picking to get the predicted onsets.
-During evaluation, predicted onsets are considered as correct if they are within a 2 frame (20ms) radius of the real onsets.
 
-#todo[link to argrelmaxima]
 
 == Step selection
 
