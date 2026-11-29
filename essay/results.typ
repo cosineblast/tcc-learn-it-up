@@ -112,28 +112,22 @@ whereas we achieved 0.751 and 0.769 for these respectively. For step selection, 
 However, for step placement, their best performance for the single-author dataset was 61.3%, superior to ours.
 
 
-placement:
+- it would be nice to compare our work with DDCL but the numbers reported for their implementation of the DDC models do not match the numbers reported in the original paper, so it is difficult to say wether it makes a difference or not since stuff is out of scale.
 
-- we tried doing beat based onset but we could not get any better performance as reported in DDCL.
-- we believe this is because of the inconsistent BPM information in charts.
-- we now know how to solve this (rebuilding the charts using scroll attribute).
 - unlike in DDC, we did not divide difficulty levels by easy medium hard but instead by fine-grained pump it up level. further work should be done to verify whether fine grained levels is statistically significant. an interesting outcome is that while in ddc higher level charts have the better score, in our work, the best onset scoring was in medium difficulty levels (peak is level 10).
 - another alternative to test, is whether NPS would do a better job than difficulty
 
-- it would be nice to compare our work with DDCL but the numbers reported for their implementation of the DDC models do not match the numbers reported in the original paper, so it is difficult to say wether it makes a difference or not
-
-selection:
-- selection has deplorable accuracy, but it is over 1024 clases so its not that bad
-- step 
-
-- #todo[Add my opinions on charts]
-
-- I think frame-based generation is a crime but since pump does not color notes, frame based step generation is not as much as an offense as it is to DDC.
+- we considered beat-time based onset, but we would have to deal with inconsistent beat in charts. this way, we would be able to replicate the DDCL paper, which uses beat time. we know how to solve this problem, by reconstructing the chart with scroll info but that would be out of scope.
 - Step selection not using background music is also a crime.
+- I think frame-based generation is a crime but since pump does not color notes, frame based step generation is not as much as an offense as it is to DDR.
+
+- step selection has questionable accuracy, but it is over 1024 clases so its not that bad
+- holds are not very classified correctly.
+
 - Like in DDC, adding difficulty did not improve performance considerably but
 we did not get worse performance due to overfitting, like described in the original paper. I think that is because of the fact pump difficulty encodes some information about charting styles.
 
-- holds are not very classified correctly.
+
 
 Additionally, Pump it Up has a database #link("https://www.piucenter.com/")[piucenter.com] that classifies, for every Pump it Up chart, the different
 kinds of styles that are present in the chart. This information can help training models that are more well directed in particular charting styles,
@@ -148,8 +142,7 @@ as mentioned as a potential improvement in the paper DDCL:
   a model particular to that task.
 ]
 
-// We found no little to no correlation between difficulty levels and selection peformance, with the largest correlation being -0.13 for the best performing model, and not surpassing 0.1 in absolute value for the others.
-
+- #todo[Add my opinions on charts]
 
 #figure(
   table(
