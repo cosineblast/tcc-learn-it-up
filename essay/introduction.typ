@@ -139,23 +139,6 @@ There are already multiple papers that study the development of machine learning
 namely DanceDanceConvolution @ddc (DDC), DanceDanceConvLSTM @ddcl (DDCL) and
 Yi2023 @yi2023, but to our knowledge, there have been no academic studies that cover machine learning generation of Pump it Up charts.
 
-Additionally, Pump it Up has a database #link("https://www.piucenter.com/")[piucenter.com] that classifies, for every Pump it Up chart, the different
-kinds of styles that are present in the chart. This information can help training models that are more well directed in particular charting styles,
-as mentioned as a potential improvement in the paper DDCL:
-
-#quote(attribution: [DanceDanceConvLSTM])[
-  The Fraxtil dataset
-  contains a mixture of technical and stream based
-  charts, which likely creates some confusion in
-  the training process. Future models may benefit
-  from selecting a charting discipline and training
-  a model particular to that task.
-]
-
-Our primary goal is to compare existing methodology in generative charting for Pump it Up, and to build the best Pump it Up chart generator so far.
-We aim to implement a Pump it Up replication of the papers DanceDanceConvolution (DDC) and DancedDanceConvLSTM (DDCL), Yi2023 is considered to be out of scope,
-since it involves pre-training on charts from another rhythm game osu!mania.
-We will only address the problem of generating Single charts in this work,
-leaving Double and Co-op charts for future work.
-
+Our primary goal is to compare existing methodology in generative charting for Pump it Up, and to build the best publicly available Pump it Up chart generator.
+We aim to implement a Pump it Up replication of the paper DanceDanceConvolution (DDC) and discuss the applicability of other work such as DancedDanceConvLSTM (DDCL). 
 

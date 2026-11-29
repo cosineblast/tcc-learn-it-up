@@ -1,0 +1,18 @@
+
+TEXT TODO
+
+[X] Change motivation, to talk about how DDCL is out of scope, but we want analyze its
+contents.
+[X] Change motivation to talk about how we expect to discuss the possibility of PIUCenter
+[X] Add + difficulty metrics to resutls
+[ ] Include information about difficulty information not helping much the step selection model in discussion
+[ ] Add graph about alignment 
+[ ] Add info of possibility of fixing alignment but out of scope in discussion
+[ ] Include images of generated charts in essay
+[ ] Write PR-AUC
+[ ] Talk about personal opinions on results in essay
+[ ] Solve minor TODOs
+[ ] Build list of abbreviations
+[ ] Talk about end-of-hold in essay (link to it in discussion)
+[ ] Finish discussion
+

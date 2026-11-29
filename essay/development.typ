@@ -1,5 +1,5 @@
 
-#import "stuff.typ": critical, todo
+#import "stuff.typ": critical, todo, discuss
 
 /*
 # Desenvolvimento
@@ -46,7 +46,10 @@ and training methodology used in this work.
 This section describes the dataset used in this work.
 
 In this work, we use the Pump it Up Phoenix (2024) as the primary subject dataset,
-provided by the Resistance Simfiles project. The statistics mentioned in this work
+provided by the Resistance Simfiles project.
+We will only address the problem of generating Single charts,
+leaving Double and Co-op charts for future work.
+The statistics mentioned in this work
 for this dataset is after chart filtering is applied, therefore it
 only considers Single charts, and excludes charts
 in the following Pump it Up chart categories: UCS, Remix, Short Cut and Full Song.
@@ -77,21 +80,6 @@ consist of a single step arrow.
   caption: [Statistics of the Phoenix dataset]
 )
 
-== Model Description
-
-We follow the standard methodology of DDC and DDCL and divide chart generation into
-two separate tasks. The _step placement_ task consists of identifying the instants
-of the music in which the occurance of a step is suitable.
-Models implementing this task receive the audio representation of a portion of the
-song, alongside intended difficulty information, and return information about
-the times to place steps with regard to the given segment.
-In this work, step placement models are also known as _onset models_.
-
-After step placement has been executed, the _step selection_ task consists of
-determining the sequence of arrows to be assigned to each step placed for the song.
-Models implementing this task have access to the previously generated steps,
-and time-related information of the current step regarding adjacent ones.
-
 == StepFile Parsing 
 
 The first task in this project is to process the `.ssc` files, into a more detailed format
@@ -108,7 +96,7 @@ chart steps from the refined files for manual inspection of chart timing.
 
 An important type of charting filtering implemented by the processing program,
 is removing charts that contain certain types of gimmicks. Gimmicks, are visual
-quirks added to charts, in order to make the gameplay more interesting or challenging.
+quirks added to charts in order to make the gameplay more interesting or challenging.
 They include slowing down and speeding up arrows,
 stopping arrows in the middle of the screen,
 arrows that disappear when approaching the receptors,
@@ -132,6 +120,8 @@ the coherence of charts changes significantly at higher difficulties if vertical
 mirroring is applied, since the bottom and up arrows don't have the same chart
 semantics, (for instance, they involve different muscles to be pressed).
 
+#discuss[Perhaps we should try with vertical mirroring for lower difficulties to improve the dataset.]
+
 == Audio Representation
 
 Regarding audio processing, we use the same audio representation methodology of DDC and DDCL.
@@ -149,10 +139,29 @@ The justification for using multiple window sizes is that frequency analysis on 
 can better represent different kinds of musical features. @Hamel2012
 
 This whole processing is done using the ESSENTIA @essentia library, and the final
-result for a song is a $N times 80 times 3$ tensor, where $N$ is the length of the song
+result for a song is a $N times 80 times 3$ vector, where $N$ is the length of the song
 in tens of milliseconds, 80 is the number of frequencies used, and 3 is the number of channels / window sizes.
 Additionally, the audio features are all normalized to have mean of zero and standard deviation of 1
 across each song.
+
+== Model Description
+
+The primary inspiration for the model architecture of this work is DanceDanceConvolution, but improvements reported by DanceDanceConvLSTM are also used as input for the model experiments in this work.
+An honorable mention, is the paper _Beat-Aligned Spectrogram-to-Sequence Generation of Rhythm-Game Charts_, @yi2023 which is considered to be out of scope,
+since it involves pre-training on charts from another rhythm game osu!mania.
+
+We follow the standard methodology of the reference papers and divide chart generation into
+two separate tasks. The _step placement_ task consists of identifying the instants
+of the music in which the occurance of a step is suitable.
+Models implementing this task receive the audio representation of a portion of the
+song, alongside intended difficulty information, and return information about
+the times to place steps with regard to the given segment.
+In this work, step placement models are also known as _onset models_.
+
+After step placement has been executed, the _step selection_ task consists of
+determining the sequence of arrows to be assigned to each step placed for the song.
+Models implementing this task have access to the previously generated steps,
+and time-related information of the current step regarding adjacent ones.
 
 == Step Placement
 
@@ -173,9 +182,9 @@ Therefore, in this work, we use per frame step placement, like in the original D
 
 #todo[show graph of reported average BPM vs actual BPM in charts]
 
-#todo[maybe document my ideas for workarounds for this?]
+#discuss[maybe document my ideas for workarounds for this? also talk about possibly of adding SCROLL field and reconstructing charts at real BPMs.]
 
-The step placement models receive as input the target frame, along with a context of 7 frames before and after it, as a $(15 times 80 times 3)$ tensor. It also receives a one-hot encoded vector of the intended chart difficulty, which ranges from $1$ to $25$. The model outputs a single sigmoid unit value determining its confidence that there should be a step in the target frame.
+The step placement models receive as input the target frame, along with a context of 7 frames before and after it, as a $(15 times 80 times 3)$ vector. It also receives a one-hot encoded vector of the intended chart difficulty, which ranges from $1$ to $25$. The model outputs a single sigmoid unit value determining its confidence that there should be a step in the target frame.
 The features of out of bound context frames are set to their minimum values across the
 entire song.
 
@@ -197,9 +206,7 @@ The CNN-LSTM step placement network is very similar to the pure CNN network. It 
 #todo[confirm torch LSTM dropout really does this.]
 #todo[link to LSTM dropout paper.]
 
-The LSTM recurrence allows the model to use information from previous step placements in order to decide the placement for the current frame, allowing the model to take the relationship of the current frame with the previous frames into consideration.
-
-#todo[link to LSTM paper.]
+The LSTM @lstm2 recurrence allows the model to use information from previous step placements in order to decide the placement for the current frame, allowing the model to take the relationship of the current frame with the previous frames into consideration.
 
 === Training methodology
 
@@ -216,8 +223,11 @@ In this work, we improve on this by using a different training dataset loading s
  Associated with each chart block are the audio feature contexts of the frames (the model inputs) and the target step placement values (the expected model outputs).
 By using binary search, we can access any particular block of the dataset by integer index, which we use to load the dataset in shuffled order. This way, we can organize the training process in proper epochs, that cover all the steps of the dataset, in random order.
 
-Using this methodology, it only took 3 epochs (approximatedly 6 minutes) to achieve results similar to the ones presented in DDC, with reported training time of 12 hours.
-#footnote[In the DDC paper, a NVIDIA Tesla K40m GPU was used, which has a peak 4.29 Tflops performance for single point precision, while this work has used a GeForce RTX 3060 GPU with 9.462 Tflops for single point precision. Although the difference in training time is much larger than the proportional difference in compute, further testing should be done to verify the extent of the training performance improvement suggested by this loading strategy and this dataset]
+#discuss[Using this methodology, it only took 3 epochs (approximatedly 6 minutes) to achieve results similar to the ones presented in DDC, with reported training time of 12 hours.
+
+// #footnote[In the DDC paper, a NVIDIA Tesla K40m GPU was used, which has a peak 4.29 Tflops performance for single point precision, while this work has used a GeForce RTX 3060 GPU with 9.462 Tflops for single point precision. Although the difference in training time is much larger than the proportional difference in compute, further testing should be done to verify the extent of the training performance improvement suggested by this loading strategy and this dataset]
+]
+
 
 For both CNN and CNN-LSTM models, we train to minimize cross-entropy loss, using batch gradient descent with a batch size of 256, and gradient clipping with a maximum norm of 5. The CNN-LSTM model is trained with backpropagation through time on frame blocks of length 100 from the charts. Training was performed with the Adam optimizer
 with a learning rate of $10^(-3)$ and weight decay of $10^(-4)$.
@@ -233,7 +243,7 @@ it previously generated steps, and returns the next predicted step. An LSTM arch
 #footnote[Although this RNN only explicitly receives the last generated step as input each iteration, it still has access to its recurrent state, which may contain information about other previously generated steps].
 
 Since this is done after the step placement is executed, and the timestamps of the steps
-to be selected are already known, the selection model also receives the time before the previous and next step of the current step in seconds ($delta$-time), and whether it is the first step or not. Time-before-step is zero for the first step, and time-after-step is zero for the last step.
+to be selected are already known, the selection model also receives additional step information, such as the time before the previous and next step of the current step in seconds ($delta$-time), #footnote[Time-before-step is zero for the first step, and time-after-step is zero for the last step.] whether it is the first step or not, and one-hot encoded chart difficulty. 
 
 The model output is one-hot encoded with ($4^5 = 1024$) units, but the step input vector uses a more compact vector representation with 20 features, consisting of 5 one-hot encodings, one for each of the five arrows, indicating whether it is unpressed, step, hold or release.
 

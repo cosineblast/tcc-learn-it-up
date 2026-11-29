@@ -23,6 +23,8 @@
     #text(16pt)[ #it.body ]
   ]
 
+  #set table(stroke: (x: none))
+
   #doc
 ]
 
@@ -40,4 +42,8 @@
 
 #let todo(body, border: gray) = {
   [*TODO: #body*]
+}
+
+#let discuss(body, border: gray) = {
+  [*DISCUSS: #body*]
 }
