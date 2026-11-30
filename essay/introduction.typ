@@ -104,15 +104,16 @@ count as a single hold note.
   alt: "Image of Pump it Up chart playthrough with a hold arrow being pressed in the top left key and two normal steps to arrive.in the center"
 ) <chart_hold>
 
-
+The color of steps also have different semantics between these games. In DanceDanceRevolution, the colors of steps are defined according the relative position of steps with regard to the song's beats, and serve as visual hints for timing. In Pump it Up, this is not the case, and the colors of arrows only depend on the arrow direction, serving as visual hints for what keys to press.
 
 Although both games received ports to consoles such as Playstation 2, these games
 are mostly played on arcade machines, or in personal computers through the
 dance rhythm game emulator Stepmania and its forks.
 
 Despite being simple games, they can present enjoyable challenges for players of all skill levels.
-Charts have a wide range of difficulties. In DDR, charts are rated as Begginner, Easy, Medium, Hard and Challenge, whereas
-Pump uses a numeric score for chart difficulty, usually ranging from 1 to 25.
+Charts have a wide range of difficulties. In DDR, charts are primarily rated as Begginner, Easy, Medium, Hard and Challenge, whereas
+Pump it Up mainly uses a numeric score for chart difficulty, usually ranging from 1 to 25.
+#footnote[Both Pump it Up and DanceDanceRevolution provide both numeric difficulties and difficulty labels for charts, but Pump it Up difficulty labels are optional in chart information, and only available to a small fraction of songs.]
 The difficulty affects both the frequency of steps in a chart, with harder levels having more steps,
 as well as the sequence of steps, with higher levels having more complex patterns.
 

@@ -1,4 +1,3 @@
-
 This chapter presents and discusses the results obtained with the implemented step selection and placement models, alongside some samples of generated charts.
 
 In this project, we apply a 8/1/1 dataset split for training, validation and testing. All work and optimization is done with the training and validation datasets, the testing dataset is only used for the final evaluation. In order to avoid leaking testing data information into the training set, charts over the same song are always kept in the same partition.
@@ -79,7 +78,7 @@ Additionally, during evaluation, we classify the non-empty steps of the charts a
     [*Mixed*],  [0.73%], [0.29%], [0.45%], [1.39%],
 
   ),
-  caption: [Scaled step type confusion matrix correlation for best performing selection model. The entry at row $i$ and column $j$ indicates the percentage of steps belonging to class $i$ but classified as $j$. ]
+  caption: [Scaled step type confusion matrix for best performing selection model. The entry at row $i$ and column $j$ indicates the percentage of steps belonging to class $i$ but classified as $j$. ]
 ) <selection_confusion>
 
 #figure(
@@ -103,33 +102,33 @@ Additionally, during evaluation, we classify the non-empty steps of the charts a
 
 == Discussion
 
-WIP.
-
 #let note = footnote[DDC presents two kinds of F scores. The score equivalent to the one used in this work is presented in DDC as $"F-score"^c$.]
 
 We achieved very similar results to the ones presented in the reference paper DanceDanceConvolution, which we set as the baseline for the metric comparison. DDC uses two datasets, one with a single author, and one with multiple authors (like ours). For both step placement and selection, they got better scores in the single-author dataset. When comparing our result metrics with theirs in the multi-author dataset, we achieved better performance in both step placement and step selection. Their best metrics in the multi-author dataset were 0.697 F-score #note and 0.680 AUC,
 whereas we achieved 0.751 and 0.769 for these respectively. For step selection, we achieved 56.71% accuracy in this category, compared to 45.4% in theirs.
-However, for step placement, their best performance for the single-author dataset was 61.3%, superior to ours.
+However, for step placement, their best performance for the single-author dataset was 61.3%, superior to ours. 
 
+This difference in metrics is expected, since we are solving the problem of chart generation for datasets of different games.
 
-- it would be nice to compare our work with DDCL but the numbers reported for their implementation of the DDC models do not match the numbers reported in the original paper, so it is difficult to say wether it makes a difference or not since stuff is out of scale.
+It would be productive to compare our metrics with the ones reported in the DDCL paper, but the numbers presented in that work for DDC-like models does not match the ones reported in the original DDC paper, therefore comparisons would be out-of-scale, given our baseline.
 
-- unlike in DDC, we did not divide difficulty levels by easy medium hard but instead by fine-grained pump it up level. further work should be done to verify whether fine grained levels is statistically significant. an interesting outcome is that while in ddc higher level charts have the better score, in our work, the best onset scoring was in medium difficulty levels (peak is level 10).
-- another alternative to test, is whether NPS would do a better job than difficulty
+Unlike in DDC, we did not divide difficulty levels by labels such as Easy, Medium, Hard and Challenge but instead by specific Pump it Up level ranging from 1 to 25, since Pump it Up does not perform such difficulty labeling. Further work could be done to verify whether including specific levels instead of difficulty labels is statistically significant. An interesting outcome of this change for result analysis, is that while DDC reports higher level charts as having better step placement scores, in our work, the best onset scoring was in medium difficulty levels (peak F1 is at level 10). 
 
-- we considered beat-time based onset, but we would have to deal with inconsistent beat in charts. this way, we would be able to replicate the DDCL paper, which uses beat time. we know how to solve this problem, by reconstructing the chart with scroll info but that would be out of scope.
-- Step selection not using background music is also a crime.
-- I think frame-based generation is a crime but since pump does not color notes, frame based step generation is not as much as an offense as it is to DDR.
+A promising idea for future work is to implementing beat-time information models, which would allow the reproduction of works such as DDCL and Yi2023.
+These works report improved performance by performing chart on generation per beat instead of per frame, agreeing with the view that frame-based step placement is not ideal from the perspective of human charting. 
+However, implementing this would require solving the problem of inconsistent beat information in charts mentioned in Chapter 3.  
 
-- step selection has questionable accuracy, but it is over 1024 clases so its not that bad
-- holds are not very classified correctly.
+This discrepancy between the real BPMs of the song and BPMs of the chart structure exists in order to accurately replicate the arrow scrolling speed of the original Pump it up Machines in StepMania. Because of this, the ratio between the reported BPM and real BPM in a chart segment can be determined by the arrow scrolling speed attribute of the chart at that particular section. With this information, it is possible to recover the real song BPM of the section, but the chart steps are still structured in function of the reported inconsistent BPMs.
+To attempt reconstructing the datset correcting BPM information
+is an affair outside of the scope of this project, but would be an important step towards the next generation of Pump it Up chart generation.
 
-- Like in DDC, adding difficulty did not improve performance considerably but
-we did not get worse performance due to overfitting, like described in the original paper. I think that is because of the fact pump difficulty encodes some information about charting styles.
+Additionally, during gameplay, frame based chart generation is not as detrimental to Pump it Up as it is to DanceDanceRevolution, since Pump it Up does not color notes based on their positions relative to the beats of the song, like DDR does.
 
+Another point for potential improvement is the inclusion of audio features in step selection, which is important to enhance the fidelity of the generation process compared to real charting, in which the musical structure is crucial for determining the sequence of steps. This could improve the ability of the selection model to correctly predict hold steps, which is currently not effective at doing, with a recall below 50% as seen in @per_class_stats. Step selection has a questionable overall accuracy of 56%, but it should be noted that predictions are done over $4^5 = 1024$ distinct classes.
 
+Adding difficulty information to step selection did not improve performance considerably but we did not get worse performance due to overfitting, like predicted in the original DDC paper. We attribute this to the fact that Pump it Up difficulty encodes some information about chart patterns.
 
-Additionally, Pump it Up has a database #link("https://www.piucenter.com/")[piucenter.com] that classifies, for every Pump it Up chart, the different
+Pump it Up has a database #link("https://www.piucenter.com/")[piucenter.com] that classifies, for every Pump it Up chart, the different
 kinds of styles that are present in the chart. This information can help training models that are more well directed in particular charting styles,
 as mentioned as a potential improvement in the paper DDCL:
 
@@ -142,7 +141,8 @@ as mentioned as a potential improvement in the paper DDCL:
   a model particular to that task.
 ]
 
-- #todo[Add my opinions on charts]
+The personal opinion of the author of this project on the generated charts, is that they are not nearly close to the quality levels of real Pump it Up charts, since the generated sequences are often repetitive and lack musical awareness. However, the charts do contain common Pump it Up charting idioms and the generated step sequences are physically coherent.
+
 
 #figure(
   table(

@@ -118,7 +118,7 @@ mirrored versions of the charts. In the original DDC, paper, mirroring is applie
 both vertically and horizontally. In this work, we only apply horizontal mirroring, because
 the coherence of charts changes significantly at higher difficulties if vertical
 mirroring is applied, since the bottom and up arrows don't have the same chart
-semantics, (for instance, they involve different muscles to be pressed).
+semantics (for instance, they involve different muscles to be pressed).
 
 #discuss[Perhaps we should try with vertical mirroring for lower difficulties to improve the dataset.]
 
@@ -177,12 +177,10 @@ From the perspective of a rhythm game player, it makes more sense to use beat st
 Frame step placement allows for the model to miss the right times for steps by a few tens of milliseconds, which reduces the precision of the chart and makes gameplay more frustrating.
 
 In order to use beat step placement, it is necessary to have accurate BPM information of the song to be charted. Although the dataset used in this work contains correct alignment timing of the arrows, it does not provide accurate BPM information of Pump it Up songs. The vast majority of songs have BPMs information in their charts that
-does not accurately reflect the actual BPMs of the songs, with reported BPMs often 3 to 4 times lower than the real BPMs.
+does not accurately reflect the actual BPMs of the songs, with reported average BPMs often 3 to 4 times lower than the real BPMs, and some charts sections reporting BPMs in the thousands.
 Therefore, in this work, we use per frame step placement, like in the original DDC paper.
 
 #todo[show graph of reported average BPM vs actual BPM in charts]
-
-#discuss[maybe document my ideas for workarounds for this? also talk about possibly of adding SCROLL field and reconstructing charts at real BPMs.]
 
 The step placement models receive as input the target frame, along with a context of 7 frames before and after it, as a $(15 times 80 times 3)$ vector. It also receives a one-hot encoded vector of the intended chart difficulty, which ranges from $1$ to $25$. The model outputs a single sigmoid unit value determining its confidence that there should be a step in the target frame.
 The features of out of bound context frames are set to their minimum values across the

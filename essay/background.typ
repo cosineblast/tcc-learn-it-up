@@ -520,7 +520,7 @@ information about the song and the charts. The first attributes contain
 information about the song itself, such as music path, background video path,
 banner image, artist, song name and game edition.
 After this preamble, the file presents information about each chart,
-the most important chart attributes being difficulty, offset, BPMs and notes.
+the most important chart attributes being difficulty description, offset, BPMs and notes. 
 
 
 The offset attribute consists of a decimal number indicating the amount of seconds
@@ -560,4 +560,4 @@ and their offset to the start of the measure is defined by the number of step
 codes in the measure.
 Stepmania supports placement precision up to 196th of a measure, equivalent to 1/48th of a beat.
 
-
+StepMania charts also contain an attribute that determines the arrow scroll speed of each segment of the song, in a similar fashion to BPMs. This affects gameplay visually, but does not affect arrow timing in the chart.
