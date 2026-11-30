@@ -197,7 +197,7 @@ Given a set of examples $S$, the accuracy of a model $f$ is defined as the perce
 are correctly predicted by the model, i.e 
 $ "Accuracy" = 1 / (|S|) |{x,y in S : f(x) = y}| $
 
-In binary classification (when $Y$ is ${0, 1}$), other important metrics are:
+In binary classification (when $Y$ is ${0, 1}$), the most common metrics are:
 - *Precision*: How accurate is the model when $y_"pred" = 1$; 
 $ "Precision" = {x,y in S : f(x) = y = 1} / {x, y in S : f(x) = 1} $
 - *Recall*: How accurate is the model when $y = 1$; 
@@ -206,7 +206,8 @@ $ "Recall" = {x,y in S : f(x) = y = 1} / {x, y in S : y = 1} $
 $ F_1 = 2 / ("Precision"^(-1) + "Recall"^(-1)) = 
 2 ("Precision" dot "Recall") / ("Precision" + "Recall") $
 
-#critical[Explain PR-AUC]
+In machine learning, binary classification is often performed with models whose output is a real number between zero and one. The binary class is determined by checking whether this number is greater than a certain threshold, such as `0.5`. The precision and recall of the model therefore depend on the chosen threshold.
+Given a model and an evaluation dataset $S$, the model's _precision-recall_ curve $C$graphs the precision of the model as a function of its recall, for multiple different thresholds, that is $C = {("Precision"(t), "Recall"(t)) : [t in [0, 1]]}$. The area under this curve is known as PR-AUC can serve as a metric of the quality of a model across several thresholds.
 
 In order to properly evaluate a model's generalization (its capability to generalize its behavior to examples outside of its training set), it is often common to use
 an auxiliary dataset, sharing the same overall distribution with the training set, but not used in training, to apply model evaluations.
