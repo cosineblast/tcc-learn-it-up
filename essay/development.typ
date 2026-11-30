@@ -221,10 +221,6 @@ In this work, we improve on this by using a different training dataset loading s
  Associated with each chart block are the audio feature contexts of the frames (the model inputs) and the target step placement values (the expected model outputs).
 By using binary search, we can access any particular block of the dataset by integer index, which we use to load the dataset in shuffled order. This way, we can organize the training process in proper epochs, that cover all the steps of the dataset, in random order.
 
-#discuss[Using this methodology, it only took 3 epochs (approximatedly 6 minutes) to achieve results similar to the ones presented in DDC, with reported training time of 12 hours.
-
-// #footnote[In the DDC paper, a NVIDIA Tesla K40m GPU was used, which has a peak 4.29 Tflops performance for single point precision, while this work has used a GeForce RTX 3060 GPU with 9.462 Tflops for single point precision. Although the difference in training time is much larger than the proportional difference in compute, further testing should be done to verify the extent of the training performance improvement suggested by this loading strategy and this dataset]
-]
 
 
 For both CNN and CNN-LSTM models, we train to minimize cross-entropy loss, using batch gradient descent with a batch size of 256, and gradient clipping with a maximum norm of 5. The CNN-LSTM model is trained with backpropagation through time on frame blocks of length 100 from the charts. Training was performed with the Adam optimizer

@@ -105,9 +105,7 @@ de uso de aprendizado de máquina para a geração de níveis de DanceDanceRevol
 nenhum deles aproveita a oportunidade para nalisar a viabilidade
 disto no jogo Pump it Up, que possui mecânicas, velocidades, e granularidade de níveis
 distintos do DanceDanceRevolution.
-Este trabalho tem como objetivo produzir o melhor programa de geração de níveis de Pump it Up
-até o momento, adaptando os papers _DanceDanceConvolution_, _DanceDanceConvLSTM_ e utilizar o
-dataset _PIUCenter_ na geração de charts.
+Este trabalho tem como objetivo produzir o melhor programa de geração de níveis de Pump it Up até o momento, reproduzindo o paper _DanceDanceConvolution_ e analisar a viabilidades de técnicas apresentadas em outros papers como _DanceDanceConvLSTM_ na geração de charts de Pump it Up.
     
   ],
   keywords: [
@@ -140,8 +138,8 @@ levels, but none of them take the opportunity to apply this to Pump it Up,
 which has similar but different mechanics and difficulty granurality from DanceDanceRevolution,
 on top of using five arrows buttons, unlike the more famous game, which uses four.
 
-This project aims to build the best Pump it Up level generation program, adapting
-the existing papers DanceDanceConvolution and DanceDanceConvLSTM and integrating the PIUCenter dataset to level generation.
+This project aims to build the best Pump it Up level generation program, reproducing
+the existing paper _DanceDanceConvolution_ and analyze the viability of the techiques presented in other papers such as _DanceDanceConvLSTM_ into problem of chart generation for Pump it Up.
 
 ],
   keywords: [

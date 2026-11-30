@@ -1,4 +1,4 @@
-This chapter presents and discusses the results obtained with the implemented step selection and placement models, alongside some samples of generated charts.
+This chapter presents and discusses the results obtained with the implemented step selection and placement models.
 
 In this project, we apply a 8/1/1 dataset split for training, validation and testing. All work and optimization is done with the training and validation datasets, the testing dataset is only used for the final evaluation. In order to avoid leaking testing data information into the training set, charts over the same song are always kept in the same partition.
 
@@ -8,15 +8,14 @@ In this project, we apply a 8/1/1 dataset split for training, validation and tes
 
 The primary metric for evaluating step placement in this work is the per-chart F1 score. It is computed by executing the model on each chart to obtain the step placement confidence scores of each frame, and  selecting the threshold that maximizes the F1 metric on that chart. This is averaged over all charts to compose the final score. Predicted onsets are considered correct if they are within a 2 frame (20ms) radius of the real onsets. 
 
-The CNN-LSTM and CNN models are compared against a simple logistic regressor, also trained with gradient descent, on the same training configuration as the CNN and CNN-LSTM.  All models were selected by training 10 epochs in the training dataset, selecting the model that maximizes F1 score in the validation dataset. The presented results are the metrics of the selected models evaluated on the testing dataset. 
+The CNN-LSTM and CNN models are compared against a simple logistic regressor, also trained with gradient descent, on the same training configuration as the main architectures.  All models were selected by training 10 epochs in the training dataset, selecting the model that maximizes F1 score in the validation dataset. The presented results are the metrics of these selected models evaluated on the testing dataset. 
 
-The per-chart F1 score, precision, recall and area under precision-recall curve (PR-AUC) are presented for each model in @placement_metrics. The average best thresholds per difficulty of the CNN-LSTM model are presented in @placement_thresholds, alongside F1 score and PR-AUC
+The per-chart F1 score, precision, recall and area under precision-recall curve (PR-AUC) are presented for each model in @placement_metrics. The average results and best thresholds of the CNN-LSTM model for each difficulty are presented in @placement_thresholds 
 #footnote[Not all difficulties are presented in @placement_thresholds, because some difficulties did not end up being sampled in the testing dataset.].
 We did not find it meaningful to report accuracy, since the dataset is very sparse, with 90% of steps being empty (so a model that always predicts "no" would already have an accuracy of over 90%).
 
  The CNN-LSTM architecture achieved the best performance in all metrics, with a F1 score of $0.7514$ and PR-AUC of $0.7687$. The reported recall is superior to the precision in all models.
  The lowest difficulties achieved lower scores, with the lowest F1 score of 0.4127 coming from level 2 and the highest F1 score being level 10 at 0.8474.
-#todo[Add average threshold]
 
 
 #figure(
@@ -38,7 +37,7 @@ We did not find it meaningful to report accuracy, since the dataset is very spar
 
 == Step Selection
 
-For step selection, the primary metric used to evaluate and compare models is the per-chart accuracy mean. This is computed by executing the selection model with the ground truth steps of the chart as input sequence, and comparing the predicted step sequence with the ground truth steps on each chart.
+For step selection, the primary metric used to evaluate and compare models is the per-chart accuracy mean. This is computed by executing the selection model with the steps of the chart as input sequence, and comparing the predicted step sequence with the ground truth steps on each chart.
 #footnote[Shifted by 1 step, since the model has to predict the step outputs.]
 
 We evaluate models of the LSTM architecture, trained with sequences of size 5 and 64 steps, and trained with and wihout difficulty information, totaling four models.
@@ -106,22 +105,25 @@ Additionally, during evaluation, we classify the non-empty steps of the charts a
 
 We achieved very similar results to the ones presented in the reference paper DanceDanceConvolution, which we set as the baseline for the metric comparison. DDC uses two datasets, one with a single author, and one with multiple authors (like ours). For both step placement and selection, they got better scores in the single-author dataset. When comparing our result metrics with theirs in the multi-author dataset, we achieved better performance in both step placement and step selection. Their best metrics in the multi-author dataset were 0.697 F-score #note and 0.680 AUC,
 whereas we achieved 0.751 and 0.769 for these respectively. For step selection, we achieved 56.71% accuracy in this category, compared to 45.4% in theirs.
-However, for step placement, their best performance for the single-author dataset was 61.3%, superior to ours. 
+However, for step placement, their best performance for the single-author dataset was 61.3%, superior to ours.  This difference in metrics across papers is expected, since we are solving the problem of chart generation for datasets of different games.
 
-This difference in metrics is expected, since we are solving the problem of chart generation for datasets of different games.
+We achieved our results with much less training time compared to DanceDanceConvolution.
+For step placement, using our epoch based training methodology, it only took 10 epochs --- approximatedly 10 minutes -- to achieve results similar to the ones presented in DDC, whose reported training time is 12 hours.
+In the DDC paper, a NVIDIA Tesla K40m GPU was used, which has a peak 4.29 Tflops performance for single point precision, while this work has used a GeForce RTX 3060 GPU with 9.462 Tflops for single point precision. Although the difference in training time is much larger than the proportional difference in compute, further testing should be done to verify the extent of the training performance improvement suggested by the dataset sampling strategy used in this work.
 
 It would be productive to compare our metrics with the ones reported in the DDCL paper, but the numbers presented in that work for DDC-like models does not match the ones reported in the original DDC paper, therefore comparisons would be out-of-scale, given our baseline.
 
 Unlike in DDC, we did not divide difficulty levels by labels such as Easy, Medium, Hard and Challenge but instead by specific Pump it Up level ranging from 1 to 25, since Pump it Up does not perform such difficulty labeling. Further work could be done to verify whether including specific levels instead of difficulty labels is statistically significant. An interesting outcome of this change for result analysis, is that while DDC reports higher level charts as having better step placement scores, in our work, the best onset scoring was in medium difficulty levels (peak F1 is at level 10). 
 
-A promising idea for future work is to implementing beat-time information models, which would allow the reproduction of works such as DDCL and Yi2023.
-These works report improved performance by performing chart on generation per beat instead of per frame, agreeing with the view that frame-based step placement is not ideal from the perspective of human charting. 
-However, implementing this would require solving the problem of inconsistent beat information in charts mentioned in Chapter 3.  
+=== Further Work
 
-This discrepancy between the real BPMs of the song and BPMs of the chart structure exists in order to accurately replicate the arrow scrolling speed of the original Pump it up Machines in StepMania. Because of this, the ratio between the reported BPM and real BPM in a chart segment can be determined by the arrow scrolling speed attribute of the chart at that particular section. With this information, it is possible to recover the real song BPM of the section, but the chart steps are still structured in function of the reported inconsistent BPMs.
+A promising idea for future work is to implementing beat-time information models, which would allow the reproduction of works such as DDCL and Yi2023.
+These works report improved performance by performing chart generation per beat instead of per frame, agreeing with the view that frame-based step placement is not ideal from the perspective of human charting. 
+However, implementing this would require solving the problem of inconsistent beat information in the training dataset mentioned in Chapter 3.  
+
+The discrepancy between the real BPMs of the songs and the BPMs used in the dataset charts exists in order to accurately replicate the arrow scrolling speed of the original Pump it Up Machines in StepMania. Because of this, the ratio between the reported BPM and real BPM in a chart segment can be determined by the arrow scrolling speed attribute of the chart at that particular section. With this information, it is possible to recover the real song BPM of the section, but the chart steps are still structured in function of the reported inconsistent BPMs.
 To attempt reconstructing the datset correcting BPM information
 is an affair outside of the scope of this project, but would be an important step towards the next generation of Pump it Up chart generation.
-
 Additionally, during gameplay, frame based chart generation is not as detrimental to Pump it Up as it is to DanceDanceRevolution, since Pump it Up does not color notes based on their positions relative to the beats of the song, like DDR does.
 
 Another point for potential improvement is the inclusion of audio features in step selection, which is important to enhance the fidelity of the generation process compared to real charting, in which the musical structure is crucial for determining the sequence of steps. This could improve the ability of the selection model to correctly predict hold steps, which is currently not effective at doing, with a recall below 50% as seen in @per_class_stats. Step selection has a questionable overall accuracy of 56%, but it should be noted that predictions are done over $4^5 = 1024$ distinct classes.
@@ -141,8 +143,8 @@ as mentioned as a potential improvement in the paper DDCL:
   a model particular to that task.
 ]
 
-The personal opinion of the author of this project on the generated charts, is that they are not nearly close to the quality levels of real Pump it Up charts, since the generated sequences are often repetitive and lack musical awareness. However, the charts do contain common Pump it Up charting idioms and the generated step sequences are physically coherent.
 
+The personal opinion of the author of this project on the generated charts, is that they are not nearly close to the quality levels of real Pump it Up charts, since the generated sequences are often repetitive and lack musical awareness. However, the charts do contain common Pump it Up charting idioms and the generated step sequences are physically coherent. We have deployed an early access website at #link("pumpgen.cosineblast.xyz") to allow users to submit songs and test the chart generation.
 
 #figure(
   table(
