@@ -50,7 +50,7 @@ provided by the Resistance Simfiles project.
 We will only address the problem of generating Single charts,
 leaving Double and Co-op charts for future work.
 The statistics mentioned in this work
-for this dataset is after chart filtering is applied, therefore it
+for this dataset are collected after chart filtering is applied, therefore it
 only considers Single charts, and excludes charts
 in the following Pump it Up chart categories: UCS
 #footnote[UCS, short for User Custom Steps, is a category of unofficial Pump it Up charts produced by Pump it Up fans and usually available in the Pump it Up online services. We only use original charts in this work.]
@@ -86,7 +86,7 @@ consist of a single step arrow.
 
 The first task in this project is to process the `.ssc` files, into a more detailed format
 suitable to data analysis and training.
-First, parsing is done in python to retrieve relevant stepfile attributes, and filter unecessary charts.
+First, parsing is done in python to retrieve relevant stepfile attributes, and filter unnecessary charts.
 Then, we process the stepfile into what is known as a refined stepfile,
 containing additional information extracted from the charts,
 such as the relative time (in beats) of each note,
@@ -97,7 +97,7 @@ An auxiliary testing utility was developed to play the song alongside the
 chart steps from the refined files for manual inspection of chart timing.
 
 An important type of charting filtering implemented by the processing program,
-is removing charts that contain certain types of gimmicks. Gimmicks, are visual
+is removing charts that contain certain types of gimmicks. Gimmicks are visual
 quirks added to charts in order to make the gameplay more interesting or challenging.
 They include slowing down and speeding up arrows,
 stopping arrows in the middle of the screen,
@@ -110,19 +110,17 @@ That is not a huge problem in our instance, because the most recent Pump it Up e
 
 The conversion of beat time to second time used in the refined stepfiles is
 done using an algorithm based on the one used in DDC. It first computes the
-duration of the BPM sections of the BPMs list of from the chart, and then
+duration of the BPM sections of the BPMs list of the chart, and then
 uses those intervals to find the amount of time in seconds before the each note.
 This is equivalent to computing the harmonic mean of the BPMs list of the song weighted by the durations of the segments,
-and diving the current note's beat by that value to obtain the absolute time of the note.
+and dividing the current note's beat by that value to obtain the absolute time of the note.
 
 Additionally, in the chart processing phase, we also enhance the dataset by adding
-mirrored versions of the charts. In the original DDC, paper, mirroring is applied
+mirrored versions of the charts. In the original DDC paper, mirroring is applied
 both vertically and horizontally. In this work, we only apply horizontal mirroring, because
 the coherence of charts changes significantly at higher difficulties if vertical
 mirroring is applied, since the bottom and up arrows don't have the same chart
 semantics (for instance, they involve different muscles to be pressed).
-
-#discuss[Perhaps we should try with vertical mirroring for lower difficulties to improve the dataset.]
 
 == Audio Representation
 
@@ -154,7 +152,7 @@ since it involves pre-training on charts from another rhythm game osu!mania.
 
 We follow the standard methodology of the reference papers and divide chart generation into
 two separate tasks. The _step placement_ task consists of identifying the instants
-of the music in which the occurance of a step is suitable.
+of the music in which the occurence of a step is suitable.
 Models implementing this task receive the audio representation of a portion of the
 song, alongside intended difficulty information, and return information about
 the times to place steps with regard to the given segment.
@@ -183,7 +181,7 @@ does not accurately reflect the actual BPM of the songs, with reported average B
 
 @bpm_ratio shows a histogram of the ratios the between
 real song BPMs and the average BPM in the charts of the dataset.
-Most charts have verage BPMs four to five times smaller than the real song BPMs, yet there are over 120 charts containing segments with extreme BPMs above 900. Chapter 4 includes discussions on the causes and possible mitigations of this phenomenon.
+Most charts have average BPMs four to five times smaller than the real song BPMs, yet there are over 120 charts containing segments with extreme BPMs above 900. Chapter 4 includes discussions on the causes and possible mitigations of this phenomenon.
 
 #figure(
   image("bpm_ratio.png", width: 70%),
@@ -240,13 +238,13 @@ For both CNN and CNN-LSTM models, we train to minimize cross-entropy loss, using
 with a learning rate of $10^(-3)$ and weight decay of $10^(-4)$.
 
 In order to execute the placement models for evaluation and inference, we use peak picking to determine the possible step placement times.
-We first convolve the model output probabilies on the entire song with a a hamming window to make the peaks smoother, and then apply peak picking to get the predicted onsets.
+We first convolve the model output probabilities on the entire song with a hamming window to make the peaks smoother, and then apply peak picking to get the predicted onsets.
 
 
 == Step selection
 
 The step selection can be seen an autoregressive sequence generation problem. For each step position outputted by the step placement model, the step selection model receives information on
-it previously generated steps, and returns the next predicted step. An LSTM architecture is applied, in which the input for an iteration is the previously generated step.
+previously generated steps, and returns the next predicted step. An LSTM architecture is applied, in which the input for an iteration is the previously generated step.
 #footnote[Although this RNN only explicitly receives the last generated step as input each iteration, it still has access to its recurrent state, which may contain information about other previously generated steps].
 
 Since this is done after the step placement is executed, and the timestamps of the steps
@@ -257,7 +255,7 @@ The model output is one-hot encoded with ($4^5 = 1024$) units, but the step inpu
 The network architecture consists of a linear projection of 128 units, into a 2 layer standard LSTM with hidden size and input size of 128 and 50% dropout, followed by a projection of the LSTM hidden state into the output $1024$ nodes, which is then used with softmax to determine the output step. The architecture is illustrated in @selection_diagram
 
   #figure(
-    image("selection_diagram.png", width: 25%),
+    image("selection_diagram.png", width: 35%),
     caption: [Diagram of the LSTM step selection architecture]
   ) <selection_diagram>
 

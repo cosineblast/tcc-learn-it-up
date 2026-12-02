@@ -27,14 +27,14 @@ in the year 1998 in Japan and 1999 in United States and Europe.
 Pump it Up (PIU), is made by the south korean company Andamiro,
 and was released in 1999 in South Korea and 2001 for the rest of the world.
 
-Both games consist of pressing arrow shaped buttons in a dance floor, according to
-arrows being displayed in the game's screen, in synchronization to a music playing in the background.
+Both games consist of pressing arrow shaped buttons on a dance floor, according to
+arrows being displayed on the game's screen, in synchronization to a music playing in the background.
 The arrows appear from the bottom of the screen, and scroll up until they reach a fixed panel of arrows known as the receptors.
 When the arrows reach these receptors, the player is expected to press the buttons labeled with the corresponding arrows, and then
 receive a judgement based on the time accuracy of their step, such as "Perfect", "Great" or "Miss".
-The arrows in a level are typically placed according to the of rhythm of the music currently playing, both in their timing and arrow sequence.
+The arrows in a level are typically placed according to the rhythm of the music currently playing, both in their timing and arrow sequence.
 The set of arrows that play in a level is known as a _chart_, and the process of creating one for a given music is known as _charting_.
-Both games provide dozens of music to play, with each music providing multiple charts of varying difficulty.
+Both games provide dozens of pieces of music to play, with each music providing multiple charts of varying difficulty.
 @two_ddr and @two_piu show images of people playing both games.
 
 
@@ -54,8 +54,8 @@ Although very similar, there are important differences between these two games,
 the main one being the dancing pad layout:
 DDR uses four arrows (left, down, up, right) whereas PIU uses five (down left, up left, center, up right, down right), with DDR's pad arrows
 being square shaped and placed in the cardinal corners of a 3x3 grid of squares,
-while in Pump it Up only the center key being a square, and the corner arrows being more vertical rectangles.
-@ddr_pad and @piu_pad show images of pads of boths games.
+while in Pump it Up only the center key is a square, and the corner arrows are more vertical rectangles.
+@ddr_pad and @piu_pad show images of pads of both games.
 
 #grid(
   columns: (1fr, 1fr),
@@ -85,9 +85,9 @@ before the bottom of the arrow hits the receptor
 counts as a single miss.
 In PIU, the hold arrow counts as a multiple arrows 
 that are scored continuously as
-the player is holds the step during the long arrow.
+the player holds the step during the long arrow.
 Because of this, hold arrows are of greater importance in PIU, and missing them has
-a greater impact in the final score. In some cases, this mechanic allows the player to quickly
+a greater impact on the final score. In some cases, this mechanic allows the player to quickly
 release the hold step and press it again, if done during the interval between
 two scoring ticks of the hold arrow. Many charts take this mechanic deliberately into consideration.
 
@@ -95,7 +95,7 @@ Another difference is that unlike DDR, PIU
 does not require the player to hit the button when the hold arrow hits
 the receptor, it is ok if the player is already holding the arrow button
 before the hold arrow arrives.
-This allows for some charts to add cosmetic streams of fast hold notes notes, that effectively
+This allows for some charts to add cosmetic streams of fast hold notes, that effectively
 count as a single hold note.
 
 #figure(
@@ -104,14 +104,14 @@ count as a single hold note.
   alt: "Image of Pump it Up chart playthrough with a hold arrow being pressed in the top left key and two normal steps to arrive.in the center"
 ) <chart_hold>
 
-The color of steps also have different semantics between these games. In DanceDanceRevolution, the colors of steps are defined according the relative position of steps with regard to the song's beats, and serve as visual hints for timing. In Pump it Up, this is not the case, and the colors of arrows only depend on the arrow direction, serving as visual hints for what keys to press.
+The color of steps also has different semantics between these games. In DanceDanceRevolution, the colors of steps are defined according the relative position of steps with regard to the song's beats, and serve as visual hints for timing. In Pump it Up, this is not the case, and the colors of arrows only depend on the arrow direction, serving as visual hints for what keys to press.
 
-Although both games received ports to consoles such as Playstation 2, these games
+Although both games received ports to consoles such as PlayStation 2, these games
 are mostly played on arcade machines, or in personal computers through the
 dance rhythm game emulator Stepmania and its forks.
 
 Despite being simple games, they can present enjoyable challenges for players of all skill levels.
-Charts have a wide range of difficulties. In DDR, charts are primarily rated as Begginner, Easy, Medium, Hard and Challenge, whereas
+Charts have a wide range of difficulties. In DDR, charts are primarily rated as Beginner, Easy, Medium, Hard and Challenge, whereas
 Pump it Up mainly uses a numeric score for chart difficulty, usually ranging from 1 to 25.
 #footnote[Both Pump it Up and DanceDanceRevolution provide both numeric difficulties and difficulty labels for charts, but Pump it Up difficulty labels are optional in chart information, and only available to a small fraction of songs.]
 The difficulty affects both the frequency of steps in a chart, with harder levels having more steps,
@@ -126,7 +126,7 @@ The difficulty of each single chart is an integer rating number ranging from S1 
 
 == Motivation
 
-Altough Pump it Up has a wide variety of songs, users often desire to play
+Although Pump it Up has a wide variety of songs, users often desire to play
 songs that are not available in Pump. Players are often interested in playing songs of musical
 genres  that are not available in the main game series, (which limits itself mostly to classical, k-pop and electronic music),
 or songs of genres that are covered by Pump it Up, but are not available in the game, partly due to copyright licensing.
@@ -141,14 +141,13 @@ namely DanceDanceConvolution @ddc (DDC), DanceDanceConvLSTM @ddcl (DDCL) and
 Yi2023 @yi2023, but to our knowledge, there have been no academic studies that cover machine learning generation of Pump it Up charts.
 
 Our primary goal is to compare existing methodology in generative charting for Pump it Up, and to build the best publicly available Pump it Up chart generator.
-We aim to implement a Pump it Up replication of the paper DanceDanceConvolution (DDC) and discuss the applicability of other work such as DancedDanceConvLSTM (DDCL). 
+We aim to implement a Pump it Up replication of the paper DanceDanceConvolution (DDC) and discuss the applicability of other work such as DanceDanceConvLSTM (DDCL). 
 
 == Text Structure
 
-This work is divided into five chapters:
+This work is divided into four chapters:
 - Chapter 1 is this introduction, which explains the context, motivation and goals of this project.
 - Chapter 2 explains the machine learning, audio processing and musical foundations used in this work.
 - Chapter 3 explains our data, methodology, models and training routines.
 - Chapter 4 presents the results obtained in this project, with model metrics, discussion on charts and suggestions for future work.
-- Chapter 5 summarizes the main conclusions obtained in this work.
 

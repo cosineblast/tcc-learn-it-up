@@ -42,16 +42,16 @@ The goal of this section is to provide a gentle introduction to the main concept
 
 This section paraphrases Bergstra2006 @bergstra2006 which studies algorithms for classifying recorded music by genre.
 
-Sound is a wave that travels primarily through air, its vibrations cause oscilations in pressure that can be detected by microphones and organisms. Microphones continuously measure the changes in pressure caused by sound, and computers record these
+Sound is a wave that travels primarily through air, its vibrations cause oscillations in pressure that can be detected by microphones and organisms. Microphones continuously measure the changes in pressure caused by sound, and computers record these
 measured values multiple times per second. This is known as Pulse Code Modulation (PCM) and files derived from this process are typically stored in formats such as `.wav` or `.pcm`.
 
-Like any wave in physiscs, sound carries some energy as it travels, 
-and its intensity is defined as the amount of energy transfered by it to a fixed surface over a fixed time period.
+Like any wave in physics, sound carries some energy as it travels, 
+and its intensity is defined as the amount of energy transferred by it to a fixed surface over a fixed time period.
 Intensity is expressed as $I = "Power" / "Area"  = "Pressure" dot "Velocity"$. In air, sound's pressure is proportional to its velocity,
-so intensity is proportional to the square of the presure, $I prop "Pressure"^2$.
+so intensity is proportional to the square of the pressure, $I prop "Pressure"^2$.
 Therefore, when dealing with PCM audio samples, the energy/intensity of a wave is computed as $"Pressure"^2$.
 
-Humans beings perceive sound loudness in a logarithm scale, meaning multiplicative
+Human beings perceive sound loudness in a logarithm scale, meaning multiplicative
 increments  in intensity result in constant increments in perceived loudness. Because of this,
 the decibel relative unit is used to compare sound intensities in terms of human perception. The decibel units of a wave $a$ compared to another wave $b$ is defined
 as $ L = 10 log_10 (I_a / I_b) = 20 log_10 (p_a / p_b) $
@@ -130,7 +130,7 @@ then this signal frequency will look as if it is much lower than it really is.
 If you only measure every 8 years, the Olympic Games will look as if they happen
 with the same frequency as the Vienna Biennale or your dog's birthday. This is reflected in Nyquist-Shannon sampling theorem,
 which tells us that, for sampling rate $q$, we can only safely measure frequencies up to
-$q / 2$, the Nyquist frequency of $q$, without loss of information.
+$q / 2$, the Nyquist frequency, without loss of information.
 
 Just like loudness, human beings don't perceive frequency linearly. A change from 440hz to 441hz is
 much more noticeable than a change from 4400hz to 4401hz.
@@ -155,7 +155,7 @@ the main architectures used in this work.
 In traditional computer science, the most common way to solve a
 problem is by designing a specialized algorithm for it, given a specification
 of the task at hand.
-However, there are many pratical problems for which there are no objective specifications, due to their subjective nature. 
+However, there are many practical problems for which there are no objective specifications, due to their subjective nature. 
 Some common examples of this include object and written digit recognition, time series forecasting, 
 text translation, risk classification, among many others.
 Machine learning is the process solving a task by using existing data examples of it, without having 
@@ -211,12 +211,12 @@ Given a model and an evaluation dataset $S$, the model's _precision-recall_ curv
 
 In order to properly evaluate a model's generalization (its capability to generalize its behavior to examples outside of its training set), it is often common to use
 an auxiliary dataset, sharing the same overall distribution with the training set, but not used in training, to apply model evaluations.
-This is known as a  valididation or test set, and it is usually done by partitioning the full example set, with a certain percentage
+This is known as a  validation or test set, and it is usually done by partitioning the full example set, with a certain percentage
 of examples being used for testing/validation, and the rest for training. The term "validation set" is typically applied
 when it is used during the development of the model under training, and "test set" when it is applied to 
 measure the final performance of the model, with validation set and testing set usually being distinct partitions.
 
-When a model has a measurely better performance when evaluated in its training set, compared to its validation set, we say that it is overfitting.
+When a model has a measurably better performance when evaluated in its training set, compared to its validation set, we say that it is overfitting.
 When a model has a bad performance in its own training set, we say that it is underfitting (not learning).
 
 === Introductory Algorithms
@@ -234,7 +234,7 @@ Another well known regression algorithm in machine learning is linear regression
 In this implementation, given an input $x in RR^n$ and continuous output $Y subset RR$, the model output $f(x)$ is $f(x) = b + sum_(i=1)^n w_i x_i = b + w dot x$
 where $w in RR^n$ and $b in RR$, known as weights or parameters, are computed from the training set, with $w$ being known as the input weights, and $b$ as the bias. 
 
-This strategy can also be used for binary classification, where model the output $f(x)$ is 1 if $b + w dot x > 0$, and $0$ otherwise.
+This strategy can also be used for binary classification, where  the model output $f(x)$ is 1 if $b + w dot x > 0$, and $0$ otherwise.
 A classification model of this kind is known as a linear classifier, which can be useful for their simplicity, 
 but also insufficient for some applications. A well known result in machine learning is that there is no linear classifier of two variables 
 $f : {0, 1}^2 -> {0,1}$ that can model the exclusive-or function.
@@ -345,14 +345,14 @@ the convolution of $x$ and $k$ is denoted by $x * k$ and
 consists of dot products of $k$ with sliding portions of $x$.
 More specifically, given an index
 $i$, $ (x * k)_i = sum_j x[j] dot k[i-j] $
-This operation is typically applied to one or two dimentional vectors, 
+This operation is typically applied to one or two dimensional vectors, 
 and can be used to perform many image and audio processing 
 operations to $x$ such as blur and sharpness, depending on the value of $k$, known as the kernel of the operation. 
 _But what is a convolution?_ @conv3b1b explains this operation in more detail
 with animatated examples.
 
 Convolutional layers in neural networks take 2D tensors as inputs, and apply convolutions to the input with kernels whose values are parameters to be learned. 
-Convolutional layers are also typically used with _MaxPool_ layers, that perform a simular task of computing a sliding window operation on the input
+Convolutional layers are also typically used with _MaxPool_ layers, that perform a similar task of computing a sliding window operation on the input
 tensors, but instead of computing the dot products of the segments of the image with a kernel, 
 a max pool layer returns the maximum of these windowed segments.
 
@@ -398,11 +398,11 @@ This allows the trained networks not to be too reliant on the value of the neuro
 
 The neural networks covered so far all receive an input $x in RR^n$ of fixed size $n$, apply multiple transformation
 layers to it, and return an output $y in RR^m$.
-A network of this kind is known as a feedfoward network.
+A network of this kind is known as a feedforward network.
 These networks are useful for tasks of fixed-size input such as image classification, 
 but for some problems,
 such as text processing, language translation, weather forecast and audio processing, the input for the network has a different
-structure, consisting of a sequence $xx = (x_1, x_2, ..., x_T)$ of vetors $x_i in RR^n$.
+structure, consisting of a sequence $xx = (x_1, x_2, ..., x_T)$ of vectors $x_i in RR^n$.
 Recurrent neural networks (RNN) were designed to solve this kind of task.
 
 A recurrent neural network consists of a unit function $u$
@@ -439,7 +439,7 @@ add control over which values will be used for the new state and the unit's outp
 In the case of the traditional LSTM with forget gates @lstm2, there are three gates:
 - The forget gate $f$ is a mask that determines how much of the previous state $c$ will be kept or forgotten in the current step.
 - The input gate $i$ is a mask that determines whether or not entries of a computed change vector $ctilde$ should be added to state.
-- The output gate $o$ is a mask that determines the entries of the state that are revelant for the next steps. 
+- The output gate $o$ is a mask that determines the entries of the state that are relevant for the next steps. 
 
 These gates are used in a LSTM unit according to the following equations:
 
@@ -521,7 +521,7 @@ the most important chart attributes being difficulty description, offset, BPMs a
 
 
 The offset attribute consists of a decimal number indicating the amount of seconds
-between the start of the chart steps and the beggining of the audio.
+between the start of the chart steps and the beginning of the audio.
 This number is usually negative, since the audio typically starts before the
 chart steps.
 
@@ -555,6 +555,6 @@ The digits range from 0 to 3, where 0 represents no arrow, 1 represents a regula
 For each measure in the notes attribute, the step codes are placed sequentially,
 and their offset to the start of the measure is defined by the number of step
 codes in the measure.
-Stepmania supports placement precision up to 196th of a measure, equivalent to 1/48th of a beat.
+Stepmania supports placement precision up to 192th of a measure, equivalent to 1/48th of a beat.
 
 StepMania charts also contain an attribute that determines the arrow scroll speed of each segment of the song, in a similar fashion to BPMs. This affects gameplay visually, but does not affect arrow timing in the chart.

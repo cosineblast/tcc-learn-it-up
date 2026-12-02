@@ -1,6 +1,6 @@
 This chapter presents and discusses the results obtained with the implemented step selection and placement models.
 
-In this project, we apply a 8/1/1 dataset split for training, validation and testing. All work and optimization is done with the training and validation datasets, the testing dataset is only used for the final evaluation. In order to avoid leaking testing data information into the training set, charts over the same song are always kept in the same partition.
+In this project, we apply a 8/1/1 dataset split for training, validation and testing. All work and optimization is done with the training and validation datasets, the testing dataset is only used for the final evaluation. In order to avoid leaking testing data information into the training set, charts for the same song are always kept in the same partition.
 
 #import "stuff.typ": critical, todo
 
@@ -14,7 +14,7 @@ The per-chart F1 score, precision, recall and area under precision-recall curve 
 #footnote[Not all difficulties are presented in @placement_thresholds, because some difficulties did not end up being sampled in the testing dataset.].
 We did not find it meaningful to report accuracy, since the dataset is very sparse, with 90% of steps being empty (so a model that always predicts "no" would already have an accuracy of over 90%).
 
- The CNN-LSTM architecture achieved the best performance in all metrics, with a F1 score of $0.7514$ and PR-AUC of $0.7687$. The reported recall is superior to the precision in all models.
+ The CNN-LSTM architecture achieved the best performance in all metrics, with a F1 score of $0.7514$ and PR-AUC of $0.7687$. The reported recall is higher than the precision in all models.
  The lowest difficulties achieved lower scores, with the lowest F1 score of 0.4127 coming from level 2 and the highest F1 score being level 10 at 0.8474.
 
 
@@ -40,7 +40,7 @@ We did not find it meaningful to report accuracy, since the dataset is very spar
 For step selection, the primary metric used to evaluate and compare models is the per-chart accuracy mean. This is computed by executing the selection model with the steps of the chart as input sequence, and comparing the predicted step sequence with the ground truth steps on each chart.
 #footnote[Shifted by 1 step, since the model has to predict the step outputs.]
 
-We evaluate models of the LSTM architecture, trained with sequences of size 5 and 64 steps, and trained with and wihout difficulty information, totaling four models.
+We evaluate models of the LSTM architecture, trained with sequences of size 5 and 64 steps, and trained with and without difficulty information, totaling four models.
 The accuracy and average loss is reported in @selection_results.
 The best performing model on this task was the LSTM64 including difficulty data, with an accuracy of 56.71%. Difficulty information only increased performance marginally, whereas training with longer sequences provided significant improvement in accuracy.
 
@@ -61,8 +61,8 @@ The best performing model on this task was the LSTM64 including difficulty data,
 ) <selection_results>
 
 
-Additionally, during evaluation, we classify the non-empty steps of the charts as one of Regular Step, Hold Step, End of Hold, and Mixed Step. Stepcodes containing only one type of step are assigned to its respective class, and stepcodes containing more than one kind of step are assigned to the Mixed Step class. We apply this classification to ground truth steps as well as the predicted model output steps for comparison.
-@selection_confusion presents the classification percentages of each step type by the LSTM64 model, whereas @per_class_stats presents the precision, recall and F1 regarding each of the classes. Note that these class-related statistics only measure the capability of the model of producing steps in the right step class, unlike @selection_results which reports precise step prediction results.
+Additionally, during evaluation, we classify the non-empty steps of the charts as one of Normal, Step, Hold Step, End of Hold, and Mixed Step. Stepcodes containing only one type of step are assigned to its respective class, and stepcodes containing more than one kind of step are assigned to the Mixed Step class. We apply this classification to ground truth steps as well as the predicted model output steps for comparison.
+@selection_confusion presents the classification percentages of each step type by the LSTM64 model, whereas @per_class_stats presents the precision, recall and F1 regarding each of the classes. Note that these class-related statistics only measure the model's capability of producing steps in the right step class, unlike @selection_results which reports precise step prediction results.
 
 
 #figure(
@@ -77,7 +77,7 @@ Additionally, during evaluation, we classify the non-empty steps of the charts a
     [*Mixed*],  [0.73%], [0.29%], [0.45%], [1.39%],
 
   ),
-  caption: [Scaled step type confusion matrix for best performing selection model. The entry at row $i$ and column $j$ indicates the percentage of steps belonging to class $i$ but classified as $j$. ]
+  caption: [Scaled step type confusion matrix for best performing selection model. The entry at row $i$ and column $j$ indicates the percentage of steps that belong to class $i$ but classified as $j$. ]
 ) <selection_confusion>
 
 #figure(
@@ -108,10 +108,10 @@ whereas we achieved 0.751 and 0.769 for these respectively. For step selection, 
 However, for step placement, their best performance for the single-author dataset was 61.3%, superior to ours.  This difference in metrics across papers is expected, since we are solving the problem of chart generation for datasets of different games.
 
 We achieved our results with much less training time compared to DanceDanceConvolution.
-For step placement, using our epoch based training methodology, it only took 10 epochs --- approximatedly 10 minutes -- to achieve results similar to the ones presented in DDC, whose reported training time is 12 hours.
+For step placement, using our epoch based training methodology, it only took 10 epochs --- approximately 10 minutes -- to achieve results similar to the ones presented in DDC, whose reported training time is 12 hours.
 In the DDC paper, a NVIDIA Tesla K40m GPU was used, which has a peak 4.29 Tflops performance for single point precision, while this work has used a GeForce RTX 3060 GPU with 9.462 Tflops for single point precision. Although the difference in training time is much larger than the proportional difference in compute, further testing should be done to verify the extent of the training performance improvement suggested by the dataset sampling strategy used in this work.
 
-It would be productive to compare our metrics with the ones reported in the DDCL paper, but the numbers presented in that work for DDC-like models does not match the ones reported in the original DDC paper, therefore comparisons would be out-of-scale, given our baseline.
+It would be productive to compare our metrics with the ones reported in the DDCL paper, but the numbers presented in that work for DDC-like models do not match the ones reported in the original DDC paper, therefore comparisons would be out-of-scale, given our baseline.
 
 Unlike in DDC, we did not divide difficulty levels by labels such as Easy, Medium, Hard and Challenge but instead by specific Pump it Up level ranging from 1 to 25, since Pump it Up does not perform such difficulty labeling. Further work could be done to verify whether including specific levels instead of difficulty labels is statistically significant. An interesting outcome of this change for result analysis, is that while DDC reports higher level charts as having better step placement scores, in our work, the best onset scoring was in medium difficulty levels (peak F1 is at level 10). 
 
@@ -143,8 +143,11 @@ as mentioned as a potential improvement in the paper DDCL:
   a model particular to that task.
 ]
 
+As mentioned in chapter 3, we have applied horizontal mirroring to charts, but avoided vertical mirroring, as that transformation does not produce semantically equivalent charts. This is a result of the physical movement necessary to step on the bottom arrows being different from the movement to press the top arrows. On high levels, this distiction makes a considerable difference in the chart execution, but its significance is lower in lower levels. An point for future experimentation is to verify the effects of vertical chart mirroring applied to lower difficulties.
 
-The personal opinion of the author of this project on the generated charts, is that they are not nearly close to the quality levels of real Pump it Up charts, since the generated sequences are often repetitive and lack musical awareness. However, the charts do contain common Pump it Up charting idioms and the generated step sequences are physically coherent.
+=== Chart Generation
+
+The personal opinion of the author of this project on the generated charts, is that they are not nearly close to the quality levels of real Pump it Up charts, since the generated sequences are often repetitive and lack musical awareness. However, the charts do contain common Pump it Up charting idioms and the generated step sequences are physically coherent. A common pattern of Pump it Up charts replicated by the model is using hold arrow sequences in song sections containing more silence and longer interval between steps.
 
 We have deployed an early access website at #link("pumpgen.cosineblast.xyz") to allow users to submit songs and test the chart generation. The entire code for the project is available at #link("https://github.com/cosineblast/learn-it-up")[the github repository] under the BSD3 open source license. A demonstration of the generation of a chart for the popular rhythm game music Oshama Scramble is also available #link("https://www.youtube.com/watch?v=rv1TDT0HcKU")[online].
 

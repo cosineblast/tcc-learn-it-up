@@ -98,14 +98,14 @@ apertar botões em formatos de setas em um tapete eletrônico,
 de acordo com setas exibidas na tela do jogo em sincronização
 com uma música sendo tocada. Este jogo é similar ao jogo DanceDanceRevolution, de quatro
 teclas, mais popular no Japão e Estados Unidos, enquanto Pump it Up é
-mais famoso em outras regiões do mundo como Brasil e Coréia do Sul.
+mais famoso em outras regiões do mundo como Brasil e Coreia do Sul.
 
 Atualmente, existem múltiplos papers estudando a viabilidade
 de uso de aprendizado de máquina para a geração de níveis de DanceDanceRevolution, mas
-nenhum deles aproveita a oportunidade para nalisar a viabilidade
+nenhum deles aproveita a oportunidade para analisar a viabilidade
 disto no jogo Pump it Up, que possui mecânicas, velocidades, e granularidade de níveis
 distintos do DanceDanceRevolution.
-Este trabalho tem como objetivo produzir o melhor programa de geração de níveis de Pump it Up até o momento, reproduzindo o paper _DanceDanceConvolution_ e analisar a viabilidades de técnicas apresentadas em outros papers como _DanceDanceConvLSTM_ na geração de charts de Pump it Up.
+Este trabalho tem como objetivo produzir o melhor programa de geração de níveis de Pump it Up até o momento, reproduzindo o paper _DanceDanceConvolution_ e analisar a viabilidade de técnicas apresentadas em outros papers como _DanceDanceConvLSTM_ na geração de charts de Pump it Up.
     
   ],
   keywords: [
@@ -133,17 +133,17 @@ to a music playing in the background.
 This game is similar to DanceDanceRevolution, which is more popular in Japan and United States, while
 Pump it Up is more played in other regions of the world, such as Brazil and South Korea.
 
-As of today, there are multiple papers studying the applicability of machine learning for generating DanceDanceDanceRevolution
+As of today, there are multiple papers studying the applicability of machine learning for generating DanceDanceRevolution
 levels, but none of them take the opportunity to apply this to Pump it Up,
-which has similar but different mechanics and difficulty granurality from DanceDanceRevolution,
-on top of using five arrows buttons, unlike the more famous game, which uses four.
+which has similar but different mechanics and difficulty granularity from DanceDanceRevolution,
+on top of using five arrow buttons, unlike the more famous game, which uses four.
 
 This project aims to build the best Pump it Up level generation program, reproducing
-the existing paper _DanceDanceConvolution_ and analyze the viability of the techiques presented in other papers such as _DanceDanceConvLSTM_ into problem of chart generation for Pump it Up.
+the existing paper _DanceDanceConvolution_ and analyze the viability of the techniques presented in other papers such as _DanceDanceConvLSTM_ into problem of chart generation for Pump it Up.
 
 ],
   keywords: [
-  *Keywords*: Dance Dance Revolution, Pump it Up, Machine Learning, Learning to Coreograph
+  *Keywords*: Dance Dance Revolution, Pump it Up, Machine Learning, Learning to Choreograph
   ]
 )
 
@@ -168,7 +168,7 @@ the existing paper _DanceDanceConvolution_ and analyze the viability of the tech
 
 - PIU: Pump it Up
 - DDR: Dance Dance Revolution
-- S$n$: Difficulty rating of Single $n$ ($n in {1..25}$)
+- S$n$: Difficulty rating of single player level $n$, $n in {1..25}$
 - UCS: User Custom Steps
 - LSTM: Long Short Term Memory
 - CNN: Convolutional Neural Network
