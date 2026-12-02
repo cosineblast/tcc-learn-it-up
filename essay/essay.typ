@@ -100,7 +100,7 @@ com uma música sendo tocada. Este jogo é similar ao jogo DanceDanceRevolution,
 teclas, mais popular no Japão e Estados Unidos, enquanto Pump it Up é
 mais famoso em outras regiões do mundo como Brasil e Coreia do Sul.
 
-Atualmente, existem múltiplos papers estudando a viabilidade
+Atualmente, existem múltiplos trabalhos estudando a viabilidade
 de uso de aprendizado de máquina para a geração de níveis de DanceDanceRevolution, mas
 nenhum deles aproveita a oportunidade para analisar a viabilidade
 disto no jogo Pump it Up, que possui mecânicas, velocidades, e granularidade de níveis
@@ -109,7 +109,7 @@ Este trabalho tem como objetivo produzir o melhor programa de geração de níve
     
   ],
   keywords: [
-  *Palavras chave*: Dance Dance Revolution, Pump it Up, Aprendizado de máquina, Aprendendo a coreografar.
+  *Palavras-chave*: Dance Dance Revolution, Pump it Up, Aprendizado de máquina, Aprendendo a coreografar.
   ]
 )
 
@@ -129,7 +129,7 @@ Renan Ribeiro Marcelino. *Learn it Up*. Capstone Project Report (Bachelor).
 Pump it Up is a rhythm game that consists of
 pressing arrow shaped buttons in a dance floor, according to
 arrows being displayed in the game's screen in synchronization
-to a music playing in the background.
+to music playing in the background.
 This game is similar to DanceDanceRevolution, which is more popular in Japan and United States, while
 Pump it Up is more played in other regions of the world, such as Brazil and South Korea.
 
@@ -139,7 +139,7 @@ which has similar but different mechanics and difficulty granularity from DanceD
 on top of using five arrow buttons, unlike the more famous game, which uses four.
 
 This project aims to build the best Pump it Up level generation program, reproducing
-the existing paper _DanceDanceConvolution_ and analyze the viability of the techniques presented in other papers such as _DanceDanceConvLSTM_ into problem of chart generation for Pump it Up.
+the existing paper _DanceDanceConvolution_ and analyze the viability of the techniques presented in other papers such as _DanceDanceConvLSTM_ for the problem of chart generation for Pump it Up.
 
 ],
   keywords: [
@@ -170,7 +170,7 @@ the existing paper _DanceDanceConvolution_ and analyze the viability of the tech
 - DDR: Dance Dance Revolution
 - S$n$: Difficulty rating of single player level $n$, $n in {1..25}$
 - UCS: User Custom Steps
-- LSTM: Long Short Term Memory
+- LSTM: Long Short-Term Memory
 - CNN: Convolutional Neural Network
 - BPM: Beats per minute
 - DDC: DanceDanceConvolution
@@ -179,12 +179,12 @@ the existing paper _DanceDanceConvolution_ and analyze the viability of the tech
 - FFT: Fast Fourier Transform
 - PCM: Pulse Code Modulation
 - ReLU: Rectified Linear Unit
-- RNN: Recurrent neural network
-- SGD Stochastic gradient descent
+- RNN: Recurrent Neural Network
+- SGD: Stochastic Gradient Descent
 
 In this work:
 - Function composition is of the form $(f compose g)(x) = g(f(x))$.
-- The jacobian deriative of a function $f$ is denoted as $J[f]$.
+- The Jacobian derivative of a function $f$ is denoted as $J[f]$.
 - Given vectors $x, y in RR^n$, $x dot.o y$ is the hadamard product of $x$ and $y$, that is
 $ (x dot.o y)_i = x_i dot y_i $
 

@@ -63,7 +63,7 @@ in the Phon scale.
 == Audio Frequency
 
 While the intensity of a sound wave determines its loudness, the details of the sound, such as musical notes, are determined by the wave's oscillation frequency. 
-Given a the signal of a wave over a time interval, the operation that
+Given the signal of a wave over a time interval, the operation that
 tells us the frequencies present in the signal, their intensities,
 and their phase/alignments
 is the Fourier Transform. This operation can be interpreted both in terms of
@@ -119,7 +119,7 @@ about the alignment of the random variable $X$ to frequency $q$, and the directi
 of this vector tells us about the alignment/phase in the frequency. If $X$ is a
 continuous random variable with probability function $f$, this is said to be the Fourier Transform of $f$. If $X$ is a discrete random variable with probability function $f$, this is said to be the Discrete-Time Fourier Transform of $f$.
 
-If $X$ is random variable limited to integers from 0 to $N-1$,
+If $X$ is a random variable limited to integers from 0 to $N-1$,
 the Discrete Fourier Transform (DFT) of $f$ is a vector with $N$ entries
 containing samples of the Discrete-Time Fourier Transform of $f$ at frequencies
 ($0$, $1/N$, ..., $(N-1)/N$). The algorithms used to efficiently compute the Discrete Fourier Transform of the signal are known as Fast Fourier Transforms (FFT).
@@ -132,8 +132,8 @@ with the same frequency as the Vienna Biennale or your dog's birthday. This is r
 which tells us that, for sampling rate $q$, we can only safely measure frequencies up to
 $q / 2$, the Nyquist frequency, without loss of information.
 
-Just like loudness, human beings don't perceive frequency linearly. A change from 440hz to 441hz is
-much more noticeable than a change from 4400hz to 4401hz.
+Just like loudness, human beings don't perceive frequency linearly. A change from 440Hz to 441Hz is
+much more noticeable than a change from 4400Hz to 4401Hz.
 The Mel scale is a scale unit of frequency that more closely reflects the human perception, shown in @mel_scale.
 
 #figure(
@@ -155,17 +155,17 @@ the main architectures used in this work.
 In traditional computer science, the most common way to solve a
 problem is by designing a specialized algorithm for it, given a specification
 of the task at hand.
-However, there are many practical problems for which there are no objective specifications, due to their subjective nature. 
+However, there are many practical problems for which there are no objective specifications due to their subjective nature. 
 Some common examples of this include object and written digit recognition, time series forecasting, 
 text translation, risk classification, among many others.
-Machine learning is the process solving a task by using existing data examples of it, without having 
+Machine learning is the process of solving a task by using existing data examples of it, without having 
 explicit instructions on how to solve the problem, and it is suitable for this kind of application.
 
 Machine learning implementations are modelled as functions, that take input from a set $X$, and return values 
 in an output set $Y$.
 The core idea, is that the values of $Y$ have some relationship with the input
 $X$, represented by a probability $P(X, Y)$. Given a data set of $(X, Y)$ pairs, our goal is to produce a 
-function $f: X -> Y$ that respects well this relationship.
+function $f: X -> Y$ that captures well this relationship.
 
 In machine learning, this particular framework of problem solving is called supervised learning.
 When the set $Y$ represents discrete label values, this is said to be a classification problem,
@@ -206,8 +206,8 @@ $ "Recall" = {x,y in S : f(x) = y = 1} / {x, y in S : y = 1} $
 $ F_1 = 2 / ("Precision"^(-1) + "Recall"^(-1)) = 
 2 ("Precision" dot "Recall") / ("Precision" + "Recall") $
 
-In machine learning, binary classification is often performed with models whose output is a real number between zero and one. The binary class is determined by checking whether this number is greater than a certain threshold, such as `0.5`. The precision and recall of the model therefore depend on the chosen threshold.
-Given a model and an evaluation dataset $S$, the model's _precision-recall_ curve $C$graphs the precision of the model as a function of its recall, for multiple different thresholds, that is $C = {("Precision"(t), "Recall"(t)) : [t in [0, 1]]}$. The area under this curve is known as PR-AUC can serve as a metric of the quality of a model across several thresholds.
+In machine learning, binary classification is often performed with models whose output is a real number between zero and one. The binary class is determined by checking whether this number is greater than a certain threshold, such as $0.5$. The precision and recall of the model therefore depend on the chosen threshold.
+Given a model and an evaluation dataset $S$, the model's _precision-recall_ curve $C$graphs the precision of the model as a function of its recall, for multiple different thresholds, that is $C = {("Precision"(t), "Recall"(t)) : [t in [0, 1]]}$. The area under this curve is known as PR-AUC and can serve as a metric of the quality of a model across several thresholds.
 
 In order to properly evaluate a model's generalization (its capability to generalize its behavior to examples outside of its training set), it is often common to use
 an auxiliary dataset, sharing the same overall distribution with the training set, but not used in training, to apply model evaluations.
@@ -221,22 +221,22 @@ When a model has a bad performance in its own training set, we say that it is un
 
 === Introductory Algorithms
 
-One of the most simple machine learning implementation strategies is to look up examples in the training set that are similar to the model input $x$, and
-use that information to decide the model output $f(x)$. This is known as the k-Nearest-Neighbours algorithm, where the "neighbours" are
+One of the simplest machine learning implementation strategies is to look up examples in the training set that are similar to the model input $x$, and
+use that information to decide the model output $f(x)$. This is known as the k-Nearest-Neighbors algorithm, where the "neighbors" are
 the training set examples similar to $x$ used for comparison, and $k$ is the number of neighbors to be compared. 
 It requires no previous processing of the training set, which makes it easy to implement, but also unreliable for large datasets, since inference
 requires access to the training set itself.
 It is typically associated with classification, with the most frequent label values 
-within the neighbours of an input $x$ determining the output of $x$,
-but it can also be used for regression by, for instance, averaging the neighbours output value (interpolation).
+within the neighbors of an input $x$ determining the output of $x$,
+but it can also be used for regression by, for instance, averaging the neighbors output value (interpolation).
 
 Another well known regression algorithm in machine learning is linear regression.
 In this implementation, given an input $x in RR^n$ and continuous output $Y subset RR$, the model output $f(x)$ is $f(x) = b + sum_(i=1)^n w_i x_i = b + w dot x$
 where $w in RR^n$ and $b in RR$, known as weights or parameters, are computed from the training set, with $w$ being known as the input weights, and $b$ as the bias. 
 
 This strategy can also be used for binary classification, where  the model output $f(x)$ is 1 if $b + w dot x > 0$, and $0$ otherwise.
-A classification model of this kind is known as a linear classifier, which can be useful for their simplicity, 
-but also insufficient for some applications. A well known result in machine learning is that there is no linear classifier of two variables 
+A classification model of this kind is known as a linear classifier, which can be useful for its simplicity, 
+but also insufficient for some applications. A well known result in machine learning is that there is no linear classifier over two variables 
 $f : {0, 1}^2 -> {0,1}$ that can model the exclusive-or function.
 
 When the target values $Y$ are real numbers in the $[0,1]$ range, this model can be adapted into another one named logistic regression, in which the 
@@ -257,7 +257,7 @@ model output is $f(x) = sigma(b + w dot x)$ where $sigma(x) = 1 / (1 + exp(-x))$
 
 A neural network is a function from features and parameters into prediction 
 output values that is differentiable with regard to the model parameters.
-The output from such networks consists of reals numbers, not $Y$ label themselves, 
+The output from such networks consists of real numbers, not $Y$ label themselves, 
 but this can be adapted for binary classification by 
 applying thresholding to the output $f(x) in RR$ (like for linear classifiers), 
 or in the case of multiple $m$ classes, 
@@ -272,11 +272,11 @@ $x in RR^k$ are the inputs of the unit,
 $w in RR^k$ and $b in RR$ are parameters of this unit, and $phi$ is known as 
 the activation function.
 
-Activations functions allow for greater flexibility in neural networks, 
+Activation functions allow for greater flexibility in neural networks, 
 because without activation functions, units would become linear functions, and the composition of linear functions is linear, so the entire network
 would be equivalent to a linear regression, and the resulting classifier would be a linear classifier.
-Common choices of $phi$ include $sigma(z) = 1/(1+ exp(-z))$, $tanh(z) = (exp(2z) - 1) / (exp(2z) + 1)$, and 
-and the linear rectifier unit @searchingForActivationFunctions, $"ReLu"(x) = max(0, x)$.
+Common choices of $phi$ include $sigma(z) = 1/(1+ exp(-z))$, $tanh(z) = (exp(2z) - 1) / (exp(2z) + 1)$, 
+and the linear rectifier unit @searchingForActivationFunctions, $"ReLU"(x) = max(0, x)$.
 Choosing $phi$ as the sigmoid function $sigma(x) = 1/(1 + exp(-x))$, yields a unit identical to logistic regression, mentioned earlier.
 
 #let ww = $bold(upright(w))$
@@ -293,12 +293,12 @@ This loss value can be seen as the result of a function $ell_W : RR^p -> RR$ tha
 loss with respect to these weights. 
 Since the model function is differentiable with respect to the weights, and the loss functions for neural networks are also differentiable (as seen earlier),
 the whole $ell_W$ function is differentiable. 
-This allow for the application of the gradient descent training technique, which is the main advantage of neural networks.
+This allows for the application of the gradient descent training technique, which is the main advantage of neural networks.
 
 Given a differentiable function $f: RR^n -> RR$, and a point $x in RR^n$, the derivative of $f$ regarding the $i$-th input $x_i$
 indicates what happens to the result of $f$ if a tiny change $epsilon$ is introduced to $x_i$. 
 When this is positive, it means that incrementing $x_i$ increases the resulting value of $f$. 
-when this is negative, it means that
+When this is negative, it means that
 decrementing $x_i$ increases the resulting value of $f$. 
 The core idea of gradient descent is to decrease the result of $ell_W (ww)$ given weights $ww$, by nudging the values of $ww$ based on the derivative of the $ell_W$ function
 for each weight.
@@ -349,7 +349,7 @@ This operation is typically applied to one or two dimensional vectors,
 and can be used to perform many image and audio processing 
 operations to $x$ such as blur and sharpness, depending on the value of $k$, known as the kernel of the operation. 
 _But what is a convolution?_ @conv3b1b explains this operation in more detail
-with animatated examples.
+with animated examples.
 
 Convolutional layers in neural networks take 2D tensors as inputs, and apply convolutions to the input with kernels whose values are parameters to be learned. 
 Convolutional layers are also typically used with _MaxPool_ layers, that perform a similar task of computing a sliding window operation on the input
@@ -371,7 +371,7 @@ it is a 1.
 
 Neural networks can achieve considerable performance on machine learning classification tasks,
 but, may present overfitting on their training data.
-There are many stategies to address this effect, known as regularization techniques.
+There are many strategies to address this effect, known as regularization techniques.
 
 #let lh = $accent(ell, hat)$
 
@@ -388,7 +388,7 @@ A dropout layer, during evaluation/inference, takes an input $x in RR^n$ and ret
 However, during training, a dropout layer randomly zeroes some of the elements of the input tensor, with probabilty $p in [0, 1]$.
 This allows the trained networks not to be too reliant on the value of the neuron activations after a dropout layer, improving generalization performance @dropout.
 
-=== Recurrent neural networks and Long Short Term Memory
+=== Recurrent neural networks and Long Short-Term Memory
 
 #let xx = $upright(bold(x))$
 #let yy = $upright(bold(y))$
@@ -422,7 +422,7 @@ a process known as backpropagation through time.
   in compressed form (left) and unfolded form (right). ]
 ) <rnn>
 
-Recurrent networks can be used with a direct feedfoward structure for the unit function $u$, 
+Recurrent networks can be used with a direct feedforward structure for the unit function $u$, 
 but this generally leads to problems with gradient descent, since for an input sequence of large size $T$, 
 this is equivalent to running a feedforward network with $T$ layers, 
 and since each layer multiplies its function's derivative $J[u]$ to the derivative of its previous layer,
@@ -489,7 +489,7 @@ Then, the output $y_1$ of the network is fed as input for it, which then produce
 process is repeated until the network returns a special vector $END$.
 #footnote[A model having this characteristic of feeding its output to its input is commonly known as an autoregressive model.]
 The final sequence $yy$ consists of the vectors $(y_1, y_2, ..., y_r)$ returned by the decoder, not including the $END$ vector.
-These $INIT$ and $END$ vectors can be implemented by adding a {0, 1} feature to the input and output vectors, 
+These $INIT$ and $END$ vectors can be implemented by adding a binary {0, 1} feature to the input and output vectors, 
 which indicates whether or not it is the start/end of sequence vector.
 
 The encoded values $hh$ are used as additional input for the decoder network. 
@@ -520,7 +520,7 @@ After this preamble, the file presents information about each chart,
 the most important chart attributes being difficulty description, offset, BPMs and notes. 
 
 
-The offset attribute consists of a decimal number indicating the amount of seconds
+The offset attribute consists of a decimal number indicating the number of seconds
 between the start of the chart steps and the beginning of the audio.
 This number is usually negative, since the audio typically starts before the
 chart steps.
@@ -536,7 +536,7 @@ and some songs also change their BPM during faster or slower sections.
 Additionally, another common musical time unit is the measure, which typically
 consists of 4 beats.
 #footnote[
-  In music theory, the amount of beats in a measure may vary depending on the song.
+  In music theory, the number of beats in a measure may vary depending on the song.
   This is defined by what is known as the time signature of the song, but most songs
   are in the four-four time signature, which consists of 4 beats per measure.
   In the `.ssc` format used by this project, all charts follow this time signature,
@@ -555,6 +555,6 @@ The digits range from 0 to 3, where 0 represents no arrow, 1 represents a regula
 For each measure in the notes attribute, the step codes are placed sequentially,
 and their offset to the start of the measure is defined by the number of step
 codes in the measure.
-Stepmania supports placement precision up to 192th of a measure, equivalent to 1/48th of a beat.
+StepMania supports placement precision up to 192nd of a measure, equivalent to 1/48th of a beat.
 
 StepMania charts also contain an attribute that determines the arrow scroll speed of each segment of the song, in a similar fashion to BPMs. This affects gameplay visually, but does not affect arrow timing in the chart.

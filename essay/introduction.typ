@@ -22,19 +22,19 @@
 */
 The goal of this section is to familiarize the reader with the games studied by this project.
 
-DanceDanceRevolution (DDR) is a rhythm game published by the japanese company Konami
+DanceDanceRevolution (DDR) is a rhythm game published by the Japanese company Konami
 in the year 1998 in Japan and 1999 in United States and Europe.
-Pump it Up (PIU), is made by the south korean company Andamiro,
+Pump it Up (PIU) is made by the South Korean company Andamiro,
 and was released in 1999 in South Korea and 2001 for the rest of the world.
 
-Both games consist of pressing arrow shaped buttons on a dance floor, according to
-arrows being displayed on the game's screen, in synchronization to a music playing in the background.
+Both games consist of pressing arrow-shaped buttons on a dance floor, according to
+arrows being displayed on the game's screen, in synchronization to music playing in the background.
 The arrows appear from the bottom of the screen, and scroll up until they reach a fixed panel of arrows known as the receptors.
 When the arrows reach these receptors, the player is expected to press the buttons labeled with the corresponding arrows, and then
 receive a judgement based on the time accuracy of their step, such as "Perfect", "Great" or "Miss".
 The arrows in a level are typically placed according to the rhythm of the music currently playing, both in their timing and arrow sequence.
-The set of arrows that play in a level is known as a _chart_, and the process of creating one for a given music is known as _charting_.
-Both games provide dozens of pieces of music to play, with each music providing multiple charts of varying difficulty.
+The set of arrows that play in a level is known as a _chart_, and the process of creating one for a given song is known as _charting_.
+Both games provide dozens of songs to play, with each song providing multiple charts of varying difficulty.
 @two_ddr and @two_piu show images of people playing both games.
 
 
@@ -75,7 +75,7 @@ while in Pump it Up only the center key is a square, and the corner arrows are m
 )
 
 This layout difference results in a different "culture" of charts, with Pump it Up having a greater variety of technical arrow patterns,
-while DDR focuses on fast streams of notes, having a strictier time window for steps.
+while DDR focuses on fast streams of notes, having a stricter time window for steps.
 
 Another important difference between these games is regarding "holds", which are long arrows that
 indicate that the player should hold the button associated with the arrow for a longer period of time.
@@ -83,7 +83,7 @@ In DDR, the player must press the button when
 the top of the arrow hits the receptor. Releasing it
 before the bottom of the arrow hits the receptor
 counts as a single miss.
-In PIU, the hold arrow counts as a multiple arrows 
+In PIU, the hold arrow counts as multiple arrows 
 that are scored continuously as
 the player holds the step during the long arrow.
 Because of this, hold arrows are of greater importance in PIU, and missing them has
@@ -104,11 +104,11 @@ count as a single hold note.
   alt: "Image of Pump it Up chart playthrough with a hold arrow being pressed in the top left key and two normal steps to arrive.in the center"
 ) <chart_hold>
 
-The color of steps also has different semantics between these games. In DanceDanceRevolution, the colors of steps are defined according the relative position of steps with regard to the song's beats, and serve as visual hints for timing. In Pump it Up, this is not the case, and the colors of arrows only depend on the arrow direction, serving as visual hints for what keys to press.
+The color of steps also has different semantics between these games. In DanceDanceRevolution, the colors of steps are defined according to the relative position of steps with regard to the song's beats, and serve as visual hints for timing. In Pump it Up, this is not the case, and the colors of arrows only depend on the arrow direction, serving as visual hints for what keys to press.
 
 Although both games received ports to consoles such as PlayStation 2, these games
-are mostly played on arcade machines, or in personal computers through the
-dance rhythm game emulator Stepmania and its forks.
+are mostly played on arcade machines, or on personal computers through the
+dance rhythm game emulator StepMania and its forks.
 
 Despite being simple games, they can present enjoyable challenges for players of all skill levels.
 Charts have a wide range of difficulties. In DDR, charts are primarily rated as Beginner, Easy, Medium, Hard and Challenge, whereas
@@ -131,10 +131,10 @@ songs that are not available in Pump. Players are often interested in playing so
 genres  that are not available in the main game series, (which limits itself mostly to classical, k-pop and electronic music),
 or songs of genres that are covered by Pump it Up, but are not available in the game, partly due to copyright licensing.
 
-Players that own a Pump it Up or DanceDanceRevolution pad can build their own charts for songs by using
+Players who own a Pump it Up or DanceDanceRevolution pad can build their own charts for songs by using
 software such as #link("https://github.com/uvcat7/ArrowVortex")[ArrowVortex],
 but this is a complex process, that requires both considerable amounts of time and expertise in the game, to build fun and coherent charts.
-On top of that, considering DDR is more famous overall than Pump it Up, fan-made DDR charts are more easily accesible online.
+On top of that, considering DDR is more famous overall than Pump it Up, fan-made DDR charts are more easily accessible online.
 
 There are already multiple papers that study the development of machine learning models for the generation of DanceDanceRevolution charts,
 namely DanceDanceConvolution @ddc (DDC), DanceDanceConvLSTM @ddcl (DDCL) and

@@ -45,7 +45,7 @@ and training methodology used in this work.
 
 This section describes the dataset used in this work.
 
-In this work, we use the Pump it Up Phoenix (2024) as the primary subject dataset,
+In this work, we use Pump it Up Phoenix (2024) as the primary subject dataset,
 provided by the Resistance Simfiles project.
 We will only address the problem of generating Single charts,
 leaving Double and Co-op charts for future work.
@@ -57,7 +57,7 @@ in the following Pump it Up chart categories: UCS
 , Remix, Short Cut and Full Song.
 
 Considering the charts used in this dataset, it contains 623 charts in 132 songs, from 100 different artists,
-over the genres ORIGINAL, "WORLD MUSIC" and K-POP. The vast majority of steps (75%)
+over the genres ORIGINAL, "WORLD MUSIC" and K-POP. The vast majority of steps (roughly 75%)
 consist of a single step arrow.
 
 #figure(
@@ -86,7 +86,7 @@ consist of a single step arrow.
 
 The first task in this project is to process the `.ssc` files, into a more detailed format
 suitable to data analysis and training.
-First, parsing is done in python to retrieve relevant stepfile attributes, and filter unnecessary charts.
+First, parsing is done in Python to retrieve relevant stepfile attributes, and filter unnecessary charts.
 Then, we process the stepfile into what is known as a refined stepfile,
 containing additional information extracted from the charts,
 such as the relative time (in beats) of each note,
@@ -96,7 +96,7 @@ in analysis and training.
 An auxiliary testing utility was developed to play the song alongside the
 chart steps from the refined files for manual inspection of chart timing.
 
-An important type of charting filtering implemented by the processing program,
+An important type of chart filtering implemented by the processing program
 is removing charts that contain certain types of gimmicks. Gimmicks are visual
 quirks added to charts in order to make the gameplay more interesting or challenging.
 They include slowing down and speeding up arrows,
@@ -104,14 +104,14 @@ stopping arrows in the middle of the screen,
 arrows that disappear when approaching the receptors,
 and teleporting arrows. In this work, charts containing most kinds of
 gimmicks are filtered out, and the only gimmicks allowed are the scroll and speed gimmicks.
-That is not a huge problem in our instance, because the most recent Pump it Up editions
+That is not a huge problem in our instance, because the most recent Pump it Up edition
 (Phoenix) have very few instances of the filtered out gimmicks, with only around
 3.69% of charts being left out by this. 
 
 The conversion of beat time to second time used in the refined stepfiles is
 done using an algorithm based on the one used in DDC. It first computes the
 duration of the BPM sections of the BPMs list of the chart, and then
-uses those intervals to find the amount of time in seconds before the each note.
+uses those intervals to find the amount of time in seconds before each note.
 This is equivalent to computing the harmonic mean of the BPMs list of the song weighted by the durations of the segments,
 and dividing the current note's beat by that value to obtain the absolute time of the note.
 
@@ -126,7 +126,7 @@ semantics (for instance, they involve different muscles to be pressed).
 
 Regarding audio processing, we use the same audio representation methodology of DDC and DDCL.
 
-The audio processing pipeline takes in audio files in a sampling rate of 44.1kHz,
+The audio processing pipeline takes in audio files at a sampling rate of 44.1kHz,
 and stereo format (left and right channels).
 The stereo channels are averaged into a single audio channel (mono) before processing.
 The audio is segmented into short windows, and a Fast Fourier Transform is applied to each window,
@@ -147,12 +147,12 @@ across each song.
 == Model Description
 
 The primary inspiration for the model architecture of this work is DanceDanceConvolution, but improvements reported by DanceDanceConvLSTM are also used as input for the model experiments in this work.
-An honorable mention, is the paper _Beat-Aligned Spectrogram-to-Sequence Generation of Rhythm-Game Charts_, @yi2023 which is considered to be out of scope,
+An honorable mention is the paper _Beat-Aligned Spectrogram-to-Sequence Generation of Rhythm-Game Charts_, @yi2023 which is considered to be out of scope,
 since it involves pre-training on charts from another rhythm game osu!mania.
 
 We follow the standard methodology of the reference papers and divide chart generation into
 two separate tasks. The _step placement_ task consists of identifying the instants
-of the music in which the occurence of a step is suitable.
+of the music in which the occurrence of a step is suitable.
 Models implementing this task receive the audio representation of a portion of the
 song, alongside intended difficulty information, and return information about
 the times to place steps with regard to the given segment.
@@ -179,7 +179,7 @@ Frame step placement allows for the model to miss the right times for steps by a
 In order to use beat step placement, it is necessary to have accurate BPM information of the song to be charted. Although the dataset used in this work contains correct absolute timing of the arrows, it does not provide accurate BPM information of Pump it Up songs. The vast majority of songs have BPMs information in their charts that
 does not accurately reflect the actual BPM of the songs, with reported average BPMs several times lower than the real BPMs, and some charts sections reporting BPMs in the thousands. Therefore, in this work, we use per frame step placement, like in the original DDC paper.
 
-@bpm_ratio shows a histogram of the ratios the between
+@bpm_ratio shows a histogram of the ratios between
 real song BPMs and the average BPM in the charts of the dataset.
 Most charts have average BPMs four to five times smaller than the real song BPMs, yet there are over 120 charts containing segments with extreme BPMs above 900. Chapter 4 includes discussions on the causes and possible mitigations of this phenomenon.
 
@@ -195,15 +195,15 @@ entire song.
 Two different step placement model architectures were developed, a pure CNN network and
 a CNN-LSTM network.
 
-The CNN network starts with two convolutional layers, the first having 10 kernels of $7 times 3$ (time, frequency) and max pooling, and the second layer having 20 kernels of $3 times 3$ and max pooling. Both kernels use ReLu for activation before max pooling, and use max pooling with a $1 times 3$ window.
+The CNN network starts with two convolutional layers, the first having 10 kernels of $7 times 3$ (time, frequency) and max pooling, and the second layer having 20 kernels of $3 times 3$ and max pooling. Both kernels use ReLU for activation before max pooling, and use max pooling with a $1 times 3$ window.
 
-It then passes this output alongside the 25 element one-hot difficulty vector into a feedfoward network. The first layer has 256 units, and the second 128 units, followed by a projection into a single sigmoid unit settling the output of the model. Both layers
-of the feedfoward network use ReLu activation followed by a dropout of 50%.
+It then passes this output alongside the 25 element one-hot difficulty vector into a feedforward network. The first layer has 256 units, and the second 128 units, followed by a projection into a single sigmoid unit settling the output of the model. Both layers
+of the feedforward network use ReLU activation followed by a dropout of 50%.
 
 The goal of the convolutional layer is to learn spatially aware patterns from the
-data, before passing it down to the feedfoward network for inference.
+data, before passing it down to the feedforward network for inference.
 
-The CNN-LSTM step placement network is very similar to the pure CNN network. It starts with the same initial convolutional layers, with the addition of a linear projection layer with 200 units. This is followed by a 2 layer LSTM cell with hidden size and input size of 200. The hidden state output from the LSTM is then fed to a feedfoward network, in the same fashion as the CNN network. The LSTM layers also each have a dropout of 50% in the input-output.
+The CNN-LSTM step placement network is very similar to the pure CNN network. It starts with the same initial convolutional layers, with the addition of a linear projection layer with 200 units. This is followed by a 2 layer LSTM cell with hidden size and input size of 200. The hidden state output from the LSTM is then fed to a feedforward network, in the same fashion as the CNN network. The LSTM layers also each have a dropout of 50% in the input-output.
 
 // #todo[confirm torch LSTM dropout really does this.]
 // #todo[link to LSTM dropout paper.]
@@ -219,7 +219,7 @@ The LSTM @lstm2 recurrence allows the model to use information from previous ste
 
 === Training methodology
 
-The original DDC and DDCL papers did not organize the training procedure into epochs covering the entire dataset. Instead, they sampled random sequences from the dataset until the trained model achieved saturating performance in a SGD fashion. This strategy does not guarantee that frames will be properly visited in general by the training routine. In its source code commentaries, DDC acknowledges this: 
+The original DDC and DDCL papers did not organize the training procedure into epochs covering the entire dataset. Instead, they sampled random sequences from the dataset until the trained model achieved saturating performance in an SGD fashion. This strategy does not guarantee that frames will be properly visited in general by the training routine. In its source code commentaries, DDC acknowledges this: 
 
 #quote(attribution: [`learn/chart.py`, Dance Dance Convolution])[
   ```python
@@ -227,7 +227,7 @@ The original DDC and DDCL papers did not organize the training procedure into ep
   ```
 ]
 
-In this work, we improve on this by using a different training dataset loading strategy from DDC and DDCL, which we found to be more efficient. We segment all charts into constant length blocks of frames during training, and we do not consider frames occuring before the first step of a chart or after the last step of it. All the blocks of a chart have the same amount of frames, except possibly for the last, which can have fewer.
+In this work, we improve on this by using a different training dataset loading strategy from DDC and DDCL, which we found to be more efficient. We segment all charts into constant length blocks of frames during training, and we do not consider frames occurring before the first step of a chart or after the last step of it. All the blocks of a chart have the same number of frames, except possibly for the last, which can have fewer.
 #footnote[In the implementation, the returned blocks always have a fixed block size (unroll length), but the values of the last block of a chart are padded with zeroes if it is shorter than the block size. To account for this, a binary mask is also associated with each block, indicating for each frame whether the result of that frame should be considered for learning or not. This mask is applied to the loss values of the model executed on the block before being summed for gradient descent.]
  Associated with each chart block are the audio feature contexts of the frames (the model inputs) and the target step placement values (the expected model outputs).
 By using binary search, we can access any particular block of the dataset by integer index, which we use to load the dataset in shuffled order. This way, we can organize the training process in proper epochs, that cover all the steps of the dataset, in random order.
@@ -238,12 +238,12 @@ For both CNN and CNN-LSTM models, we train to minimize cross-entropy loss, using
 with a learning rate of $10^(-3)$ and weight decay of $10^(-4)$.
 
 In order to execute the placement models for evaluation and inference, we use peak picking to determine the possible step placement times.
-We first convolve the model output probabilities on the entire song with a hamming window to make the peaks smoother, and then apply peak picking to get the predicted onsets.
+We first convolve the model output probabilities on the entire song with a Hamming window to make the peaks smoother, and then apply peak picking to get the predicted onsets.
 
 
 == Step selection
 
-The step selection can be seen an autoregressive sequence generation problem. For each step position outputted by the step placement model, the step selection model receives information on
+The step selection can be seen as an autoregressive sequence generation problem. For each step position outputted by the step placement model, the step selection model receives information on
 previously generated steps, and returns the next predicted step. An LSTM architecture is applied, in which the input for an iteration is the previously generated step.
 #footnote[Although this RNN only explicitly receives the last generated step as input each iteration, it still has access to its recurrent state, which may contain information about other previously generated steps].
 
