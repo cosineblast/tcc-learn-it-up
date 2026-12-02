@@ -52,7 +52,9 @@ leaving Double and Co-op charts for future work.
 The statistics mentioned in this work
 for this dataset is after chart filtering is applied, therefore it
 only considers Single charts, and excludes charts
-in the following Pump it Up chart categories: UCS, Remix, Short Cut and Full Song.
+in the following Pump it Up chart categories: UCS
+#footnote[UCS, short for User Custom Steps, is a category of unofficial Pump it Up charts produced by Pump it Up fans and usually available in the Pump it Up online services. We only use original charts in this work.]
+, Remix, Short Cut and Full Song.
 
 Considering the charts used in this dataset, it contains 623 charts in 132 songs, from 100 different artists,
 over the genres ORIGINAL, "WORLD MUSIC" and K-POP. The vast majority of steps (75%)
@@ -176,11 +178,17 @@ report better results with beat step placement.
 From the perspective of a rhythm game player, it makes more sense to use beat step placement, since in traditional manual charting, arrows are not placed absolutely by the charter, but instead placed at specific fractions of the chart beats (i.e 4th notes, 8th notes, 16th notes), and which are adjusted to match the song beats and BPM, so the arrows cannot be narrowly misaligned. #footnote[Ideally.]
 Frame step placement allows for the model to miss the right times for steps by a few tens of milliseconds, which reduces the precision of the chart and makes gameplay more frustrating.
 
-In order to use beat step placement, it is necessary to have accurate BPM information of the song to be charted. Although the dataset used in this work contains correct alignment timing of the arrows, it does not provide accurate BPM information of Pump it Up songs. The vast majority of songs have BPMs information in their charts that
-does not accurately reflect the actual BPMs of the songs, with reported average BPMs often 3 to 4 times lower than the real BPMs, and some charts sections reporting BPMs in the thousands.
-Therefore, in this work, we use per frame step placement, like in the original DDC paper.
+In order to use beat step placement, it is necessary to have accurate BPM information of the song to be charted. Although the dataset used in this work contains correct absolute timing of the arrows, it does not provide accurate BPM information of Pump it Up songs. The vast majority of songs have BPMs information in their charts that
+does not accurately reflect the actual BPM of the songs, with reported average BPMs several times lower than the real BPMs, and some charts sections reporting BPMs in the thousands. Therefore, in this work, we use per frame step placement, like in the original DDC paper.
 
-#todo[show graph of reported average BPM vs actual BPM in charts]
+@bpm_ratio shows a histogram of the ratios the between
+real song BPMs and the average BPM in the charts of the dataset.
+Most charts have verage BPMs four to five times smaller than the real song BPMs, yet there are over 120 charts containing segments with extreme BPMs above 900. Chapter 4 includes discussions on the causes and possible mitigations of this phenomenon.
+
+#figure(
+  image("bpm_ratio.png", width: 70%),
+  caption: [Histogram of the ratios between real BPMs and average reported BPMs in charts.]
+) <bpm_ratio>
 
 The step placement models receive as input the target frame, along with a context of 7 frames before and after it, as a $(15 times 80 times 3)$ vector. It also receives a one-hot encoded vector of the intended chart difficulty, which ranges from $1$ to $25$. The model outputs a single sigmoid unit value determining its confidence that there should be a step in the target frame.
 The features of out of bound context frames are set to their minimum values across the

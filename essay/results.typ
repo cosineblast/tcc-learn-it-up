@@ -144,7 +144,9 @@ as mentioned as a potential improvement in the paper DDCL:
 ]
 
 
-The personal opinion of the author of this project on the generated charts, is that they are not nearly close to the quality levels of real Pump it Up charts, since the generated sequences are often repetitive and lack musical awareness. However, the charts do contain common Pump it Up charting idioms and the generated step sequences are physically coherent. We have deployed an early access website at #link("pumpgen.cosineblast.xyz") to allow users to submit songs and test the chart generation.
+The personal opinion of the author of this project on the generated charts, is that they are not nearly close to the quality levels of real Pump it Up charts, since the generated sequences are often repetitive and lack musical awareness. However, the charts do contain common Pump it Up charting idioms and the generated step sequences are physically coherent.
+
+We have deployed an early access website at #link("pumpgen.cosineblast.xyz") to allow users to submit songs and test the chart generation. The entire code for the project is available at #link("https://github.com/cosineblast/learn-it-up")[the github repository] under the BSD3 open source license. A demonstration of the generation of a chart for the popular rhythm game music Oshama Scramble is also available #link("https://www.youtube.com/watch?v=rv1TDT0HcKU")[online].
 
 #figure(
   table(

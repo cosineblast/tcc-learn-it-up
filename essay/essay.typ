@@ -166,8 +166,21 @@ the existing paper _DanceDanceConvolution_ and analyze the viability of the tech
 
 #heading(outlined: false)[List of Abbreviations]
 
+- PIU: Pump it Up
+- DDR: Dance Dance Revolution
+- S$n$: Difficulty rating of Single $n$ ($n in {1..25}$)
+- UCS: User Custom Steps
 - LSTM: Long Short Term Memory
 - CNN: Convolutional Neural Network
+- BPM: Beats per minute
+- DDC: DanceDanceConvolution
+- DDCL: DanceDanceConvLSTM
+- DFT: Discrete Fourier Transform
+- FFT: Fast Fourier Transform
+- PCM: Pulse Code Modulation
+- ReLU: Rectified Linear Unit
+- RNN: Recurrent neural network
+- SGD Stochastic gradient descent
 
 In this work:
 - Function composition is of the form $(f compose g)(x) = g(f(x))$.

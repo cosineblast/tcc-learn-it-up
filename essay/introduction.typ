@@ -143,3 +143,12 @@ Yi2023 @yi2023, but to our knowledge, there have been no academic studies that c
 Our primary goal is to compare existing methodology in generative charting for Pump it Up, and to build the best publicly available Pump it Up chart generator.
 We aim to implement a Pump it Up replication of the paper DanceDanceConvolution (DDC) and discuss the applicability of other work such as DancedDanceConvLSTM (DDCL). 
 
+== Text Structure
+
+This work is divided into five chapters:
+- Chapter 1 is this introduction, which explains the context, motivation and goals of this project.
+- Chapter 2 explains the machine learning, audio processing and musical foundations used in this work.
+- Chapter 3 explains our data, methodology, models and training routines.
+- Chapter 4 presents the results obtained in this project, with model metrics, discussion on charts and suggestions for future work.
+- Chapter 5 summarizes the main conclusions obtained in this work.
+
