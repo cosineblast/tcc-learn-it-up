@@ -1,11 +1,10 @@
 
-// TODO: add url link styling
-
 /// General page settings
 #let template(doc) = [
   
   #set text(lang: "en", region: "us")
   #set quote(block: true)
+  #show link: it => text(navy, underline(it))
 
   #show heading.where(
     level: 1

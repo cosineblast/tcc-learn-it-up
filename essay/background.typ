@@ -276,10 +276,8 @@ Activations functions allow for greater flexibility in neural networks,
 because without activation functions, units would become linear functions, and the composition of linear functions is linear, so the entire network
 would be equivalent to a linear regression, and the resulting classifier would be a linear classifier.
 Common choices of $phi$ include $sigma(z) = 1/(1+ exp(-z))$, $tanh(z) = (exp(2z) - 1) / (exp(2z) + 1)$, and 
-and the linear rectifier, $"ReLu"(x) = max(0, x)$.
+and the linear rectifier unit @searchingForActivationFunctions, $"ReLu"(x) = max(0, x)$.
 Choosing $phi$ as the sigmoid function $sigma(x) = 1/(1 + exp(-x))$, yields a unit identical to logistic regression, mentioned earlier.
-
-#todo[link to relu paper]
 
 #let ww = $bold(upright(w))$
 
@@ -388,9 +386,7 @@ Another, more common strategy for regularization is known as dropout.
 Instead of changing the training routine, it introduces a new layer in the network architecture itself.
 A dropout layer, during evaluation/inference, takes an input $x in RR^n$ and returns $x$ unmodified, behaving as an identity transformation.
 However, during training, a dropout layer randomly zeroes some of the elements of the input tensor, with probabilty $p in [0, 1]$.
-This allows the trained networks not to be too reliant on the value of the neuron activations after a dropout layer, improving generalization performance.
-
-#todo[add references to dropout papers and regularization papers]
+This allows the trained networks not to be too reliant on the value of the neuron activations after a dropout layer, improving generalization performance @dropout.
 
 === Recurrent neural networks and Long Short Term Memory
 

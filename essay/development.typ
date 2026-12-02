@@ -205,14 +205,19 @@ of the feedfoward network use ReLu activation followed by a dropout of 50%.
 The goal of the convolutional layer is to learn spatially aware patterns from the
 data, before passing it down to the feedfoward network for inference.
 
-#todo[picture of architecture]
-
 The CNN-LSTM step placement network is very similar to the pure CNN network. It starts with the same initial convolutional layers, with the addition of a linear projection layer with 200 units. This is followed by a 2 layer LSTM cell with hidden size and input size of 200. The hidden state output from the LSTM is then fed to a feedfoward network, in the same fashion as the CNN network. The LSTM layers also each have a dropout of 50% in the input-output.
 
-#todo[confirm torch LSTM dropout really does this.]
-#todo[link to LSTM dropout paper.]
+// #todo[confirm torch LSTM dropout really does this.]
+// #todo[link to LSTM dropout paper.]
 
-The LSTM @lstm2 recurrence allows the model to use information from previous step placements in order to decide the placement for the current frame, allowing the model to take the relationship of the current frame with the previous frames into consideration.
+The LSTM @lstm2 recurrence allows the model to use information from previous step placements in order to decide the placement for the current frame, allowing the model to take the relationship of the current frame with the previous frames into consideration. The architecture is illustrated in @onset_diagram.
+
+  #figure(
+    image("onset_diagram.png", width: 25%),
+    caption: [Diagram of the CNN-LSTM step placement architecture]
+  ) <onset_diagram>
+
+
 
 === Training methodology
 
@@ -249,7 +254,12 @@ to be selected are already known, the selection model also receives additional s
 
 The model output is one-hot encoded with ($4^5 = 1024$) units, but the step input vector uses a more compact vector representation with 20 features, consisting of 5 one-hot encodings, one for each of the five arrows, indicating whether it is unpressed, step, hold or release.
 
-The network architecture consists of a linear projection of 128 units, into a 2 layer standard LSTM with hidden size and input size of 128 and 50% dropout, followed by a projection of the LSTM hidden state into the output $1024$ nodes, which is then used with softmax to determine the output step.
+The network architecture consists of a linear projection of 128 units, into a 2 layer standard LSTM with hidden size and input size of 128 and 50% dropout, followed by a projection of the LSTM hidden state into the output $1024$ nodes, which is then used with softmax to determine the output step. The architecture is illustrated in @selection_diagram
+
+  #figure(
+    image("selection_diagram.png", width: 25%),
+    caption: [Diagram of the LSTM step selection architecture]
+  ) <selection_diagram>
 
 === Training Methodology
 
