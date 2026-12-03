@@ -128,7 +128,7 @@ The difficulty of each single chart is an integer rating number ranging from S1 
 
 Although Pump it Up has a wide variety of songs, users often desire to play
 songs that are not available in Pump. Players are often interested in playing songs of musical
-genres  that are not available in the main game series, (which limits itself mostly to classical, k-pop and electronic music),
+genres  that are not available in the main game series, (which limits itself mostly to classical, K-POP and electronic music),
 or songs of genres that are covered by Pump it Up, but are not available in the game, partly due to copyright licensing.
 
 Players who own a Pump it Up or DanceDanceRevolution pad can build their own charts for songs by using
@@ -141,7 +141,7 @@ namely DanceDanceConvolution @ddc (DDC), DanceDanceConvLSTM @ddcl (DDCL) and
 Yi2023 @yi2023, but to our knowledge, there have been no academic studies that cover machine learning generation of Pump it Up charts.
 
 Our primary goal is to compare existing methodology in generative charting for Pump it Up, and to build the best publicly available Pump it Up chart generator.
-We aim to implement a Pump it Up replication of the paper DanceDanceConvolution (DDC) and discuss the applicability of other work such as DanceDanceConvLSTM (DDCL). 
+We aim to implement a Pump it Up reproduction of the paper DanceDanceConvolution (DDC) and discuss the applicability of other work such as DanceDanceConvLSTM (DDCL). 
 
 == Text Structure
 

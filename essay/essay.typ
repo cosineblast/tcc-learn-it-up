@@ -93,7 +93,7 @@ Instituto de Matemática e Estatística, Universidade de São Paulo, São Paulo,
   ],
   description: [
 
-Pump it Up é um jogo de ritmo onde o objetivo consiste de
+Pump it Up é um jogo de ritmo onde o objetivo consiste em
 apertar botões em formatos de setas em um tapete eletrônico,
 de acordo com setas exibidas na tela do jogo em sincronização
 com uma música sendo tocada. Este jogo é similar ao jogo DanceDanceRevolution, de quatro
