@@ -149,7 +149,9 @@ As mentioned in chapter 3, we have applied horizontal mirroring to charts, but a
 
 The personal opinion of the author of this project on the generated charts is that they are not nearly close to the quality levels of real Pump it Up charts, since the generated sequences are often repetitive and lack musical awareness. However, the charts do contain common Pump it Up charting idioms and the generated step sequences are physically coherent. A common pattern of Pump it Up charts replicated by the model is using hold arrow sequences in song sections containing more silence and longer interval between steps.
 
-We have deployed an early access website at #link("pumpgen.cosineblast.xyz") to allow users to submit songs and test the chart generation. The entire code for the project is available at #link("https://github.com/cosineblast/learn-it-up")[the GitHub repository] under the BSD3 open source license. A demonstration of the generation of a chart for the popular rhythm game music Oshama Scramble is also available #link("https://www.youtube.com/watch?v=rv1TDT0HcKU")[online].
+We have deployed a website at #link("pumpgen.cosineblast.xyz") to allow users to submit songs and test the chart generation. The audio processing and model execution is entirely done on-device through Javascript and WebAssembly.
+
+The entire codebase of the project is available at #link("https://github.com/cosineblast/learn-it-up")[the GitHub repository] under the BSD3 open source license. A demonstration of the generation of a chart for the popular rhythm game music Oshama Scramble is also available #link("https://www.youtube.com/watch?v=rv1TDT0HcKU")[online].
 
 #figure(
   table(
